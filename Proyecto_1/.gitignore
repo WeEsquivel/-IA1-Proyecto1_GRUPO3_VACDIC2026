@@ -1,0 +1,49 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- Secretos y configuración local ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- Prolog ----------
+*.qlf
+*.qlf.*
+.swipl_history
+.swipl-history
+
+# ---------- Docker ----------
+docker-compose.override.yml
+
+# ---------- Datos locales ----------
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# ---------- IDE y editores ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ---------- Sistema operativo ----------
+.DS_Store
+Thumbs.db
+desktop.ini
