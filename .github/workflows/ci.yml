@@ -1,0 +1,47 @@
+name: CI
+
+# Se ejecuta en cada pull request hacia main y cuando se integra algo a main.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  # El nombre de este job es el que aparece como chequeo requerido en el ruleset de main.
+  pruebas:
+    name: pruebas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: Proyecto_1
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar SWI-Prolog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y swi-prolog-nox
+          swipl --version
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            Proyecto_1/requirements-dev.txt
+            Proyecto_1/app/requirements.txt
+
+      - name: Instalar dependencias de Python
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r app/requirements.txt -r requirements-dev.txt
+
+      - name: Ejecutar pruebas
+        run: pytest
