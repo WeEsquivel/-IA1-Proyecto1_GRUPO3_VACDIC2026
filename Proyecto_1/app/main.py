@@ -1,12 +1,26 @@
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
+from app.api import router
+from app.motor import Motor
+
 BASE = Path(__file__).resolve().parent
 
-app = FastAPI(title="Logic Detective: Diagnóstico y Farmacia")
+
+@asynccontextmanager
+async def ciclo_de_vida(app: FastAPI):
+    motor = Motor()
+    motor.cargar()
+    app.state.motor = motor
+    yield
+
+
+app = FastAPI(title="Logic Detective: Diagnóstico y Farmacia", lifespan=ciclo_de_vida)
+app.include_router(router)
 plantillas = Jinja2Templates(directory=BASE / "templates")
 
 
