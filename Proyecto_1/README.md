@@ -42,7 +42,7 @@ pip install -r app/requirements.txt
 uvicorn app.main:app --reload
 ```
 
-La aplicación queda en http://127.0.0.1:8000 y la comprobación de estado en http://127.0.0.1:8000/salud.
+La aplicación queda en http://127.0.0.1:8000 la comprobación de estado en http://127.0.0.1:8000/salud y la documentación de la API en http://127.0.0.1:8000/docs.
 
 ## Cómo clonar el repositorio
 
