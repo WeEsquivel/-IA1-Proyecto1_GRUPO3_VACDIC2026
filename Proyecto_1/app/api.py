@@ -45,10 +45,10 @@ def evidencias(caso: str = CASO, motor: Motor = Depends(obtener_motor)):
     }
 
 
-@router.post("/revelar/{id}")
-def revelar(caso: str = CASO, id: str = ID, motor: Motor = Depends(obtener_motor)):
-    consultar(motor, f"revelar({caso}, {id})")
-    return {"caso": caso, "revelado": id}
+@router.post("/revelar/{hallazgo}")
+def revelar(caso: str = CASO, hallazgo: str = ID, motor: Motor = Depends(obtener_motor)):
+    consultar(motor, f"revelar({caso}, {hallazgo})")
+    return {"caso": caso, "revelado": hallazgo}
 
 
 @router.post("/reiniciar")

@@ -57,6 +57,3 @@ class Motor:
                 ]
             except PrologError as error:
                 raise ErrorMotor(str(error)) from error
-
-    def cumple(self, meta):
-        return bool(self.consultar(meta))
