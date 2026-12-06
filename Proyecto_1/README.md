@@ -30,6 +30,20 @@ Tutor: [@JorgeBa3](https://github.com/JorgeBa3)
 └── .gitignore
 ```
 
+## Ejecución local
+
+Requisitos: Python 3.12 o superior y SWI-Prolog de 64 bits (ver [`docs/pyswip.md`](docs/pyswip.md)).
+
+```bash
+cd Proyecto_1
+python -m venv .venv
+.venv/Scripts/activate
+pip install -r app/requirements.txt
+uvicorn app.main:app --reload
+```
+
+La aplicación queda en http://127.0.0.1:8000 y la comprobación de estado en http://127.0.0.1:8000/salud.
+
 ## Cómo clonar el repositorio
 
 ```bash
