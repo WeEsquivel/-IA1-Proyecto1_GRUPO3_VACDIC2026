@@ -30,6 +30,22 @@
       </section>
 
       <section class="caja">
+        <h3 class="caja-titulo">Examen y pruebas</h3>
+        <p class="caja-texto">Examina al paciente o solicita una prueba para obtener un hallazgo nuevo.</p>
+        <div class="acciones">
+          <button type="button" class="boton" id="btn-examen">Examinar síntomas y signos</button>
+          <button type="button" class="boton claro" id="btn-pruebas">Solicitar una prueba</button>
+        </div>
+        <div class="registro" id="hallazgos"></div>
+      </section>
+
+      <section class="caja">
+        <h3 class="caja-titulo">Línea temporal</h3>
+        <p class="caja-texto">Orden en que aparecieron los hallazgos, por día de evolución.</p>
+        <div class="registro" id="linea"></div>
+      </section>
+
+      <section class="caja">
         <h3 class="caja-titulo">Enfermedades candidatas</h3>
         <div class="candidatas" id="candidatas"></div>
       </section>
@@ -47,6 +63,11 @@
     familiar: document.getElementById("btn-familiar"),
     antecedentes: document.getElementById("btn-antecedentes"),
   };
+  const botonesExamen = {
+    examen: document.getElementById("btn-examen"),
+    pruebas: document.getElementById("btn-pruebas"),
+  };
+  const ROTULOS = { sintoma: "Síntoma", signo: "Signo", prueba: "Prueba" };
 
   function mostrarError(mensaje) {
     aviso.hidden = !mensaje;
@@ -99,13 +120,39 @@
     });
   }
 
+  function pintarExamen(datos) {
+    const registro = document.getElementById("hallazgos");
+    registro.replaceChildren();
+    datos.examen.concat(datos.pruebas).forEach(function (h) {
+      registro.appendChild(entrada(h.tipo === "prueba" ? "prueba" : "", ROTULOS[h.tipo] || "Hallazgo", h.texto));
+    });
+    if (!registro.children.length) registro.appendChild(crear("p", "Todavía no has examinado al paciente ni pedido pruebas.", "vacio"));
+    Object.keys(botonesExamen).forEach(function (tipo) {
+      botonesExamen[tipo].disabled = datos.pendientes[tipo] === 0;
+    });
+  }
+
+  function pintarLinea(datos) {
+    const linea = document.getElementById("linea");
+    linea.replaceChildren();
+    datos.eventos.forEach(function (e) {
+      linea.appendChild(entrada("", "Día " + e.dia, e.texto));
+    });
+    if (!linea.children.length) linea.appendChild(crear("p", "Los hallazgos con fecha aparecerán aquí.", "vacio"));
+  }
+
   async function actualizar() {
-    pintarInterrogatorio(await pedir(base + "/interrogatorio"));
+    const [interrogatorio, examen, linea] = await Promise.all([
+      pedir(base + "/interrogatorio"), pedir(base + "/examen"), pedir(base + "/linea-temporal"),
+    ]);
+    pintarInterrogatorio(interrogatorio);
+    pintarExamen(examen);
+    pintarLinea(linea);
   }
 
   async function accion(peticion) {
     mostrarError("");
-    const todos = Object.values(botones).concat(document.getElementById("btn-reiniciar"));
+    const todos = Object.values(botones).concat(Object.values(botonesExamen), document.getElementById("btn-reiniciar"));
     todos.forEach(function (b) { b.disabled = true; });
     try {
       await peticion();
@@ -114,12 +161,12 @@
       mostrarError(error.message);
     }
     document.getElementById("btn-reiniciar").disabled = false;
-    if (aviso.hidden === false) Object.values(botones).forEach(function (b) { b.disabled = false; });
+    if (aviso.hidden === false) Object.values(botones).concat(Object.values(botonesExamen)).forEach(function (b) { b.disabled = false; });
   }
 
   async function iniciar() {
     try {
-      const [datos, interrogatorio] = await Promise.all([pedir(base), pedir(base + "/interrogatorio")]);
+      const datos = await pedir(base);
       texto(document.getElementById("nombre-caso"), datos.nombre);
       texto(document.getElementById("motivo"), datos.motivo);
       pintarPaciente(datos.paciente);
@@ -127,7 +174,7 @@
       candidatas.replaceChildren();
       datos.candidatas.forEach(function (c) { candidatas.appendChild(crear("div", c.nombre)); });
       if (!datos.candidatas.length) candidatas.appendChild(crear("p", "Sin enfermedades candidatas.", "vacio"));
-      pintarInterrogatorio(interrogatorio);
+      await actualizar();
     } catch (error) {
       mostrarError(error.message);
     }
@@ -136,6 +183,11 @@
   Object.keys(botones).forEach(function (tipo) {
     botones[tipo].addEventListener("click", function () {
       accion(function () { return pedir(base + "/interrogar/" + tipo, { method: "POST" }); });
+    });
+  });
+  Object.keys(botonesExamen).forEach(function (tipo) {
+    botonesExamen[tipo].addEventListener("click", function () {
+      accion(function () { return pedir(base + "/examinar/" + tipo, { method: "POST" }); });
     });
   });
   document.getElementById("btn-reiniciar").addEventListener("click", function () {
