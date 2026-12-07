@@ -1,0 +1,118 @@
+from pathlib import Path
+from typing import Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Path as Ruta, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+
+from app.api import CASO, consultar, obtener_motor
+from app.motor import Motor
+
+BASE = Path(__file__).resolve().parent
+
+router = APIRouter()
+plantillas = Jinja2Templates(directory=BASE / "templates")
+
+Tipo = Literal["paciente", "familiar", "antecedentes"]
+
+
+def declaraciones(filas):
+    return [
+        {"id": f["Id"], "quien": f["Quien"], "tema": f["Tema"], "valor": f["Valor"], "texto": f["Texto"]}
+        for f in filas
+    ]
+
+
+def antecedentes(filas):
+    return [
+        {"id": f["Id"], "tema": f["Tema"], "valor": f["Valor"], "texto": f["Texto"]}
+        for f in filas
+    ]
+
+
+@router.get("/consulta", response_class=HTMLResponse)
+def pagina_consulta(request: Request):
+    return plantillas.TemplateResponse(request, "consulta.html")
+
+
+@router.get("/api/casos")
+def casos(motor: Motor = Depends(obtener_motor)):
+    filas = consultar(motor, "caso(C, Nombre, Motivo)")
+    return {"casos": [{"id": f["C"], "nombre": f["Nombre"]} for f in filas]}
+
+
+@router.get("/api/casos/{caso}")
+def detalle(caso: str = CASO, motor: Motor = Depends(obtener_motor)):
+    datos = consultar(motor, f"caso({caso}, Nombre, Motivo)")
+    if not datos:
+        raise HTTPException(status_code=404, detail="Caso no encontrado")
+    pacientes = consultar(
+        motor, f"paciente({caso}, Nombre, Edad, Peso, Embarazo, Alergias, Cronicas, Meds)"
+    )
+    candidatas = consultar(motor, f"candidata({caso}, E), enfermedad({caso}, E, Nombre)")
+    paciente = None
+    if pacientes:
+        p = pacientes[0]
+        paciente = {
+            "nombre": p["Nombre"],
+            "edad": p["Edad"],
+            "peso_kg": p["Peso"],
+            "embarazo": p["Embarazo"],
+            "alergias": p["Alergias"],
+            "cronicas": p["Cronicas"],
+            "medicamentos_actuales": p["Meds"],
+        }
+    return {
+        "caso": caso,
+        "nombre": datos[0]["Nombre"],
+        "motivo": datos[0]["Motivo"],
+        "paciente": paciente,
+        "candidatas": [{"id": f["E"], "nombre": f["Nombre"]} for f in candidatas],
+    }
+
+
+@router.get("/api/casos/{caso}/interrogatorio")
+def interrogatorio(caso: str = CASO, motor: Motor = Depends(obtener_motor)):
+    reveladas = consultar(
+        motor, f"declaracion({caso}, Id, Quien, Tema, Valor, Texto), descubierto({caso}, Id)"
+    )
+    pendientes = consultar(
+        motor, f"declaracion({caso}, Id, Quien, Tema, Valor, Texto), \\+ descubierto({caso}, Id)"
+    )
+    previos = consultar(
+        motor, f"antecedente({caso}, Id, Tema, Valor, Texto), descubierto({caso}, Id)"
+    )
+    previos_pendientes = consultar(
+        motor, f"antecedente({caso}, Id, Tema, Valor, Texto), \\+ descubierto({caso}, Id)"
+    )
+    return {
+        "caso": caso,
+        "declaraciones": declaraciones(reveladas),
+        "antecedentes": antecedentes(previos),
+        "pendientes": {
+            "paciente": sum(1 for f in pendientes if f["Quien"] == "paciente"),
+            "familiar": sum(1 for f in pendientes if f["Quien"] == "familiar"),
+            "antecedentes": len(previos_pendientes),
+        },
+    }
+
+
+@router.post("/api/casos/{caso}/interrogar/{tipo}")
+def interrogar(caso: str = CASO, tipo: Tipo = Ruta(), motor: Motor = Depends(obtener_motor)):
+    if tipo == "antecedentes":
+        filas = consultar(
+            motor, f"antecedente({caso}, Id, Tema, Valor, Texto), \\+ descubierto({caso}, Id)"
+        )
+    else:
+        filas = consultar(
+            motor,
+            f"declaracion({caso}, Id, {tipo}, Tema, Valor, Texto), \\+ descubierto({caso}, Id)",
+        )
+    if not filas:
+        return {"caso": caso, "tipo": tipo, "revelado": None}
+    fila = filas[0]
+    consultar(motor, f"revelar({caso}, {fila['Id']})")
+    item = {"id": fila["Id"], "tema": fila["Tema"], "valor": fila["Valor"], "texto": fila["Texto"]}
+    if tipo != "antecedentes":
+        item["quien"] = tipo
+    return {"caso": caso, "tipo": tipo, "revelado": item}

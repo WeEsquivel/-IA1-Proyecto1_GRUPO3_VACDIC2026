@@ -1,0 +1,132 @@
+"""Pruebas de las rutas de app/consulta.py con un motor simulado.
+
+El motor falso devuelve respuestas fijas según el predicado de la consulta y
+registra lo que recibe, así se comprueba el formato JSON y que el interrogatorio
+revela la información de a una pieza.
+"""
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.api import obtener_motor
+from app.main import app
+from app.motor import ErrorMotor
+
+PENDIENTES = [
+    {"Id": "d1", "Quien": "paciente", "Tema": "fiebre", "Valor": "si", "Texto": "Tengo fiebre."},
+    {"Id": "d2", "Quien": "familiar", "Tema": "erupcion", "Valor": "no", "Texto": "No tiene erupción."},
+]
+
+
+class MotorFalso:
+    def __init__(self, respuestas=None, error=None):
+        self.respuestas = respuestas or {}
+        self.error = error
+        self.metas = []
+
+    def consultar(self, meta):
+        self.metas.append(meta)
+        if self.error:
+            raise self.error
+        respuesta = self.respuestas.get(meta.split("(")[0], [])
+        if callable(respuesta):
+            return respuesta(meta)
+        return respuesta
+
+
+@pytest.fixture
+def cliente():
+    with TestClient(app) as c:
+        yield c
+    app.dependency_overrides.clear()
+
+
+def usar(motor):
+    app.dependency_overrides[obtener_motor] = lambda: motor
+    return motor
+
+
+def test_pagina_de_consulta(cliente):
+    respuesta = cliente.get("/consulta")
+    assert respuesta.status_code == 200
+    assert "Selecciona un caso" in respuesta.text
+
+
+def test_lista_de_casos(cliente):
+    usar(MotorFalso({"caso": [{"C": "caso1", "Nombre": "Caso 1", "Motivo": "Fiebre"}]}))
+    assert cliente.get("/api/casos").json() == {"casos": [{"id": "caso1", "nombre": "Caso 1"}]}
+
+
+def test_detalle_del_caso(cliente):
+    usar(MotorFalso({
+        "caso": [{"Nombre": "Caso 1", "Motivo": "Fiebre alta"}],
+        "paciente": [{
+            "Nombre": "Ana", "Edad": 32, "Peso": 62, "Embarazo": "no",
+            "Alergias": ["penicilina"], "Cronicas": [], "Meds": ["ibuprofeno"],
+        }],
+        "candidata": [{"E": "dengue", "Nombre": "Dengue"}],
+    }))
+    assert cliente.get("/api/casos/caso1").json() == {
+        "caso": "caso1",
+        "nombre": "Caso 1",
+        "motivo": "Fiebre alta",
+        "paciente": {
+            "nombre": "Ana", "edad": 32, "peso_kg": 62, "embarazo": "no",
+            "alergias": ["penicilina"], "cronicas": [], "medicamentos_actuales": ["ibuprofeno"],
+        },
+        "candidatas": [{"id": "dengue", "nombre": "Dengue"}],
+    }
+
+
+def test_caso_inexistente_devuelve_404(cliente):
+    usar(MotorFalso())
+    assert cliente.get("/api/casos/caso9").status_code == 404
+
+
+def test_interrogatorio_cuenta_lo_pendiente(cliente):
+    usar(MotorFalso({
+        "declaracion": lambda meta: PENDIENTES if "\\+" in meta else [],
+        "antecedente": lambda meta: [{"Id": "a1", "Tema": "viaje", "Valor": "si", "Texto": "Viajó."}] if "\\+" in meta else [],
+    }))
+    respuesta = cliente.get("/api/casos/caso1/interrogatorio").json()
+    assert respuesta["declaraciones"] == []
+    assert respuesta["antecedentes"] == []
+    assert respuesta["pendientes"] == {"paciente": 1, "familiar": 1, "antecedentes": 1}
+
+
+def test_interrogar_revela_la_primera_declaracion_pendiente(cliente):
+    motor = usar(MotorFalso({"declaracion": [PENDIENTES[0]]}))
+    respuesta = cliente.post("/api/casos/caso1/interrogar/paciente").json()
+    assert respuesta["revelado"] == {
+        "id": "d1", "tema": "fiebre", "valor": "si", "texto": "Tengo fiebre.", "quien": "paciente",
+    }
+    assert "declaracion(caso1, Id, paciente, Tema, Valor, Texto)" in motor.metas[0]
+    assert motor.metas[1] == "revelar(caso1, d1)"
+
+
+def test_interrogar_antecedentes(cliente):
+    motor = usar(MotorFalso({
+        "antecedente": [{"Id": "a1", "Tema": "viaje", "Valor": "si", "Texto": "Viajó."}],
+    }))
+    respuesta = cliente.post("/api/casos/caso1/interrogar/antecedentes").json()
+    assert respuesta["revelado"] == {"id": "a1", "tema": "viaje", "valor": "si", "texto": "Viajó."}
+    assert motor.metas[-1] == "revelar(caso1, a1)"
+
+
+def test_interrogar_sin_nada_pendiente_no_revela(cliente):
+    motor = usar(MotorFalso())
+    respuesta = cliente.post("/api/casos/caso1/interrogar/familiar").json()
+    assert respuesta["revelado"] is None
+    assert len(motor.metas) == 1
+
+
+@pytest.mark.parametrize("ruta", ["/api/casos/caso1/interrogar/otro", "/api/casos/otro/interrogar/paciente"])
+def test_parametros_invalidos_se_rechazan(cliente, ruta):
+    motor = usar(MotorFalso())
+    assert cliente.post(ruta).status_code == 422
+    assert motor.metas == []
+
+
+def test_error_de_prolog_devuelve_503(cliente):
+    usar(MotorFalso(error=ErrorMotor("fallo")))
+    assert cliente.get("/api/casos").status_code == 503

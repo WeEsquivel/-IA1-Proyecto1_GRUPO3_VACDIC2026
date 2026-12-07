@@ -6,6 +6,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from app.api import router
+from app.consulta import router as consulta
 from app.motor import Motor
 
 BASE = Path(__file__).resolve().parent
@@ -21,6 +22,7 @@ async def ciclo_de_vida(app: FastAPI):
 
 app = FastAPI(title="Logic Detective: Diagnóstico y Farmacia", lifespan=ciclo_de_vida)
 app.include_router(router)
+app.include_router(consulta)
 plantillas = Jinja2Templates(directory=BASE / "templates")
 
 
