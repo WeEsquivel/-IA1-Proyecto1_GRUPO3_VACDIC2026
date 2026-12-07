@@ -157,3 +157,66 @@ def test_parametros_invalidos_se_rechazan(cliente, ruta):
 def test_error_de_prolog_devuelve_503(cliente):
     usar(MotorFalso(error=ErrorMotor("fallo")))
     assert cliente.get("/api/casos").status_code == 503
+
+
+SINTOMA = {"Id": "e1", "Tipo": "sintoma", "Tema": "fiebre", "Valor": "si", "Texto": "Fiebre de 39 grados."}
+PRUEBA = {"Id": "e9", "Tipo": "prueba", "Tema": "plaquetas", "Valor": "bajas", "Texto": "Plaquetas en 90 mil."}
+
+
+def test_examen_separa_hallazgos_y_pruebas(cliente):
+    usar(MotorFalso({
+        "evidencia": lambda meta: (
+            [] if "\\+" in meta else [SINTOMA] if "sintoma" in meta else [PRUEBA]
+        ),
+    }))
+    respuesta = cliente.get("/api/casos/caso1/examen").json()
+    assert respuesta["examen"] == [
+        {"id": "e1", "tipo": "sintoma", "tema": "fiebre", "valor": "si", "texto": "Fiebre de 39 grados."}
+    ]
+    assert respuesta["pruebas"][0]["id"] == "e9"
+    assert respuesta["pendientes"] == {"examen": 0, "pruebas": 0}
+
+
+def test_examen_cuenta_lo_pendiente(cliente):
+    usar(MotorFalso({
+        "evidencia": lambda meta: [SINTOMA, PRUEBA] if "\\+" in meta else [],
+    }))
+    assert cliente.get("/api/casos/caso1/examen").json()["pendientes"] == {"examen": 2, "pruebas": 2}
+
+
+def test_examinar_revela_el_primer_hallazgo_pendiente(cliente):
+    motor = usar(MotorFalso({"evidencia": [SINTOMA]}))
+    respuesta = cliente.post("/api/casos/caso1/examinar/examen").json()
+    assert respuesta["revelado"]["id"] == "e1"
+    assert "sintoma" in motor.metas[0] and "signo" in motor.metas[0]
+    assert motor.metas[1] == "revelar(caso1, e1)"
+
+
+def test_solicitar_prueba_consulta_el_tipo_prueba(cliente):
+    motor = usar(MotorFalso({"evidencia": [PRUEBA]}))
+    respuesta = cliente.post("/api/casos/caso1/examinar/pruebas").json()
+    assert respuesta["revelado"]["tipo"] == "prueba"
+    assert "Tipo = prueba" in motor.metas[0]
+    assert motor.metas[1] == "revelar(caso1, e9)"
+
+
+def test_examinar_sin_nada_pendiente_no_revela(cliente):
+    motor = usar(MotorFalso())
+    assert cliente.post("/api/casos/caso1/examinar/pruebas").json()["revelado"] is None
+    assert len(motor.metas) == 1
+
+
+def test_linea_temporal_ordena_por_dia(cliente):
+    usar(MotorFalso({
+        "evidencia": [{**PRUEBA, "Dia": 5}, {**SINTOMA, "Dia": 1}],
+    }))
+    eventos = cliente.get("/api/casos/caso1/linea-temporal").json()["eventos"]
+    assert [e["id"] for e in eventos] == ["e1", "e9"]
+    assert [e["dia"] for e in eventos] == [1, 5]
+
+
+@pytest.mark.parametrize("ruta", ["/api/casos/caso1/examinar/otro", "/api/casos/otro/examinar/examen"])
+def test_examinar_con_parametros_invalidos(cliente, ruta):
+    motor = usar(MotorFalso())
+    assert cliente.post(ruta).status_code == 422
+    assert motor.metas == []
