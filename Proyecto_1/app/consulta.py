@@ -32,13 +32,39 @@ def antecedentes(filas):
 
 @router.get("/consulta", response_class=HTMLResponse)
 def pagina_consulta(request: Request):
-    return plantillas.TemplateResponse(request, "consulta.html")
+    return plantillas.TemplateResponse(request, "consulta.html", {"seccion": "consulta"})
+
+
+@router.get("/consulta/{caso}", response_class=HTMLResponse)
+def pagina_caso(request: Request, caso: str = CASO):
+    return plantillas.TemplateResponse(request, "caso.html", {"seccion": "consulta", "caso": caso})
+
+
+@router.get("/medicamentos", response_class=HTMLResponse)
+def pagina_medicamentos(request: Request):
+    return plantillas.TemplateResponse(request, "medicamentos.html", {"seccion": "medicamentos"})
+
+
+@router.get("/administracion", response_class=HTMLResponse)
+def pagina_administracion(request: Request):
+    return plantillas.TemplateResponse(request, "administracion.html", {"seccion": "administracion"})
 
 
 @router.get("/api/casos")
 def casos(motor: Motor = Depends(obtener_motor)):
     filas = consultar(motor, "caso(C, Nombre, Motivo)")
-    return {"casos": [{"id": f["C"], "nombre": f["Nombre"]} for f in filas]}
+    con_progreso = {f["C"] for f in consultar(motor, "descubierto(C, Id)")}
+    return {
+        "casos": [
+            {
+                "id": f["C"],
+                "nombre": f["Nombre"],
+                "motivo": f["Motivo"],
+                "estado": "en_investigacion" if f["C"] in con_progreso else "sin_iniciar",
+            }
+            for f in filas
+        ]
+    }
 
 
 @router.get("/api/casos/{caso}")
