@@ -1,272 +1,31 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Consulta | Logic Detective: Diagnóstico y Farmacia</title>
-  <style>
-    :root {
-      --fondo: #f4f6f8;
-      --panel: #ffffff;
-      --borde: #d5dbe1;
-      --texto: #1f2933;
-      --suave: #5f6b76;
-      --acento: #1d5f8a;
-      --acento-oscuro: #164b6d;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Segoe UI", system-ui, sans-serif;
-      background: var(--fondo);
-      color: var(--texto);
-      line-height: 1.5;
-    }
-    header {
-      background: var(--panel);
-      border-bottom: 1px solid var(--borde);
-      padding: 14px 24px;
-    }
-    header h1 { margin: 0; font-size: 1.15rem; }
-    main { max-width: 960px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; }
-    section {
-      background: var(--panel);
-      border: 1px solid var(--borde);
-      border-radius: 6px;
-      padding: 18px 20px;
-    }
-    h2 { margin: 0 0 12px; font-size: 1.02rem; }
-    label { display: block; font-size: 0.9rem; color: var(--suave); margin-bottom: 6px; }
-    select, button {
-      font: inherit;
-      border-radius: 4px;
-      border: 1px solid var(--borde);
-      padding: 8px 12px;
-    }
-    select { min-width: 260px; background: var(--panel); color: var(--texto); }
-    button { background: var(--acento); border-color: var(--acento); color: #fff; cursor: pointer; }
-    button:hover:not(:disabled) { background: var(--acento-oscuro); }
-    button:disabled { background: #e3e7eb; border-color: var(--borde); color: var(--suave); cursor: default; }
-    button.secundario { background: var(--panel); color: var(--texto); }
-    button.secundario:hover:not(:disabled) { background: var(--fondo); }
-    .acciones { display: flex; flex-wrap: wrap; gap: 10px; }
-    dl { margin: 0; display: grid; grid-template-columns: 170px 1fr; gap: 6px 16px; }
-    dt { color: var(--suave); }
-    dd { margin: 0; }
-    ul { margin: 0; padding-left: 20px; }
-    .motivo { margin: 0 0 14px; }
-    .vacio { color: var(--suave); margin: 0; }
-    .error { color: #8a1c1c; margin: 8px 0 0; }
-    .registro { list-style: none; padding: 0; display: grid; gap: 8px; }
-    .registro li { border: 1px solid var(--borde); border-radius: 4px; padding: 8px 12px; }
-    .registro .quien { display: block; font-size: 0.8rem; color: var(--suave); text-transform: uppercase; letter-spacing: 0.04em; }
-    .doble { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 720px) {
-      .doble { grid-template-columns: 1fr; }
-      dl { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Logic Detective: Diagnóstico y Farmacia</h1>
-  </header>
-  <main>
-    <section>
-      <h2>Caso clínico</h2>
-      <label for="caso">Selecciona un caso</label>
-      <select id="caso"></select>
-      <p id="error" class="error" hidden></p>
-    </section>
-
-    <div id="detalle" hidden>
-      <section>
-        <h2>Motivo de consulta</h2>
-        <p id="motivo" class="motivo"></p>
-        <dl id="paciente"></dl>
-      </section>
-
-      <div class="doble" style="margin-top: 20px;">
-        <section>
-          <h2>Enfermedades candidatas</h2>
-          <ul id="candidatas"></ul>
-        </section>
-        <section>
-          <h2>Interrogatorio</h2>
-          <div class="acciones">
-            <button type="button" id="btn-paciente">Preguntar al paciente</button>
-            <button type="button" id="btn-familiar">Preguntar a un familiar</button>
-            <button type="button" id="btn-antecedentes">Revisar antecedentes</button>
-            <button type="button" id="btn-reiniciar" class="secundario">Reiniciar caso</button>
-          </div>
-        </section>
-      </div>
-
-      <div class="doble" style="margin-top: 20px;">
-        <section>
-          <h2>Declaraciones</h2>
-          <ul id="declaraciones" class="registro"></ul>
-        </section>
-        <section>
-          <h2>Antecedentes y factores de riesgo</h2>
-          <ul id="antecedentes" class="registro"></ul>
-        </section>
-      </div>
-    </div>
-  </main>
-
-  <script>
-    const selector = document.getElementById("caso");
-    const detalle = document.getElementById("detalle");
-    const aviso = document.getElementById("error");
-    const botones = {
-      paciente: document.getElementById("btn-paciente"),
-      familiar: document.getElementById("btn-familiar"),
-      antecedentes: document.getElementById("btn-antecedentes"),
-    };
-    let casoActual = null;
-
-    async function pedir(url, opciones) {
-      const respuesta = await fetch(url, opciones);
-      if (!respuesta.ok) {
-        throw new Error(respuesta.status === 503
-          ? "La base de conocimiento no está disponible."
-          : "No se pudo completar la solicitud.");
-      }
-      return respuesta.json();
-    }
-
-    function mostrarError(mensaje) {
-      aviso.hidden = !mensaje;
-      aviso.textContent = mensaje || "";
-    }
-
-    function texto(elemento, valor) {
-      elemento.textContent = valor;
-      return elemento;
-    }
-
-    function lista(destino, items, vacio) {
-      destino.replaceChildren();
-      if (!items.length) {
-        destino.appendChild(texto(document.createElement("li"), vacio));
-        return;
-      }
-      items.forEach(function (item) { destino.appendChild(item); });
-    }
-
-    function entrada(quien, contenido) {
-      const li = document.createElement("li");
-      if (quien) {
-        li.appendChild(texto(document.createElement("span"), quien)).className = "quien";
-      }
-      li.appendChild(document.createTextNode(contenido));
-      return li;
-    }
-
-    function etiquetaQuien(quien) {
-      return quien === "familiar" ? "Familiar" : "Paciente";
-    }
-
-    function unir(valores) {
-      return valores && valores.length ? valores.join(", ") : "Ninguno";
-    }
-
-    function pintarPaciente(p) {
-      const dl = document.getElementById("paciente");
-      dl.replaceChildren();
-      if (!p) return;
-      const filas = [
-        ["Nombre", p.nombre],
-        ["Edad", p.edad + " años"],
-        ["Peso", p.peso_kg + " kg"],
-        ["Embarazo", p.embarazo === "si" ? "Sí" : "No"],
-        ["Alergias", unir(p.alergias)],
-        ["Enfermedades crónicas", unir(p.cronicas)],
-        ["Medicamentos actuales", unir(p.medicamentos_actuales)],
-      ];
-      filas.forEach(function (fila) {
-        dl.appendChild(texto(document.createElement("dt"), fila[0]));
-        dl.appendChild(texto(document.createElement("dd"), String(fila[1])));
+{% extends "base.html" %}
+{% block titulo %}Casos clínicos{% endblock %}
+{% block encabezado %}Casos clínicos{% endblock %}
+{% block principal %}
+<div class="pagina">
+  <div class="encabezado-pagina">
+    <h2>Selecciona un caso</h2>
+    <p class="intro">Elige el caso que vas a investigar. La información del paciente se descubre poco a poco durante la consulta.</p>
+  </div>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por estado">
+    <button type="button" class="activo" data-filtro="todos">Todos</button>
+    <button type="button" data-filtro="en_investigacion">En investigación</button>
+    <button type="button" data-filtro="sin_iniciar">Sin iniciar</button>
+  </div>
+  <div class="casos" id="casos"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const destino = document.getElementById("casos");
+  pintarCasos(destino, "todos");
+  document.querySelectorAll("#filtros button").forEach(function (boton) {
+    boton.addEventListener("click", function () {
+      document.querySelectorAll("#filtros button").forEach(function (otro) {
+        otro.classList.toggle("activo", otro === boton);
       });
-    }
-
-    function pintarInterrogatorio(datos) {
-      lista(
-        document.getElementById("declaraciones"),
-        datos.declaraciones.map(function (d) { return entrada(etiquetaQuien(d.quien), d.texto); }),
-        "Todavía no has interrogado a nadie."
-      );
-      lista(
-        document.getElementById("antecedentes"),
-        datos.antecedentes.map(function (a) { return entrada(null, a.texto); }),
-        "Todavía no has revisado los antecedentes."
-      );
-      Object.keys(botones).forEach(function (tipo) {
-        botones[tipo].disabled = datos.pendientes[tipo] === 0;
-      });
-    }
-
-    async function cargarCaso(id) {
-      mostrarError("");
-      casoActual = id;
-      if (!id) { detalle.hidden = true; return; }
-      try {
-        const [caso, interrogatorio] = await Promise.all([
-          pedir("/api/casos/" + id),
-          pedir("/api/casos/" + id + "/interrogatorio"),
-        ]);
-        texto(document.getElementById("motivo"), caso.motivo);
-        pintarPaciente(caso.paciente);
-        lista(
-          document.getElementById("candidatas"),
-          caso.candidatas.map(function (c) { return texto(document.createElement("li"), c.nombre); }),
-          "Sin enfermedades candidatas."
-        );
-        pintarInterrogatorio(interrogatorio);
-        detalle.hidden = false;
-      } catch (error) {
-        detalle.hidden = true;
-        mostrarError(error.message);
-      }
-    }
-
-    async function interrogar(tipo) {
-      mostrarError("");
-      try {
-        await pedir("/api/casos/" + casoActual + "/interrogar/" + tipo, { method: "POST" });
-        pintarInterrogatorio(await pedir("/api/casos/" + casoActual + "/interrogatorio"));
-      } catch (error) {
-        mostrarError(error.message);
-      }
-    }
-
-    async function reiniciar() {
-      mostrarError("");
-      try {
-        await pedir("/api/casos/" + casoActual + "/reiniciar", { method: "POST" });
-        pintarInterrogatorio(await pedir("/api/casos/" + casoActual + "/interrogatorio"));
-      } catch (error) {
-        mostrarError(error.message);
-      }
-    }
-
-    async function iniciar() {
-      try {
-        const datos = await pedir("/api/casos");
-        selector.appendChild(new Option("Elige un caso", ""));
-        datos.casos.forEach(function (c) { selector.appendChild(new Option(c.nombre, c.id)); });
-      } catch (error) {
-        mostrarError(error.message);
-      }
-    }
-
-    selector.addEventListener("change", function () { cargarCaso(selector.value); });
-    Object.keys(botones).forEach(function (tipo) {
-      botones[tipo].addEventListener("click", function () { interrogar(tipo); });
+      pintarCasos(destino, boton.dataset.filtro);
     });
-    document.getElementById("btn-reiniciar").addEventListener("click", reiniciar);
-    iniciar();
-  </script>
-</body>
-</html>
+  });
+</script>
+{% endblock %}

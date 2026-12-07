@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{% endblock %} | Logic Detective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="menu" id="menu">
+      <a class="marca" href="/"><strong>Logic Detective</strong><span>Diagnóstico y farmacia</span></a>
+      <button type="button" class="cerrar-menu" id="cerrar-menu">Cerrar</button>
+      <nav aria-label="Principal">
+        <a href="/"{% if seccion == "inicio" %} class="activo" aria-current="page"{% endif %}>Inicio</a>
+        <a href="/consulta"{% if seccion == "consulta" %} class="activo" aria-current="page"{% endif %}>Casos clínicos</a>
+        <a href="/medicamentos"{% if seccion == "medicamentos" %} class="activo" aria-current="page"{% endif %}>Archivo farmacológico</a>
+        <a href="/administracion"{% if seccion == "administracion" %} class="activo" aria-current="page"{% endif %}>Administración</a>
+      </nav>
+      <a class="en-curso" id="en-curso" href="/consulta" hidden><small>Caso en curso</small><strong id="en-curso-nombre"></strong><span>Continuar</span></a>
+    </aside>
+    <div class="velo" id="velo" hidden></div>
+
+    <div class="principal">
+      <div class="cabecera">
+        <button type="button" class="abrir-menu" id="abrir-menu">Menú</button>
+        <h1>{% block encabezado %}{% endblock %}</h1>
+        <span class="sin-conexion" id="estado" hidden></span>
+      </div>
+      {% block principal %}{% endblock %}
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
