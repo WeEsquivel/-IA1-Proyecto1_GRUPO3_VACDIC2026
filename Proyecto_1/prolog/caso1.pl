@@ -3,9 +3,9 @@
 :- encoding(utf8).
 
 :- multifile caso/3, paciente/8, enfermedad/3, evidencia/6, antecedente/5,
-             declaracion/6, inicio/3.
+             declaracion/6, inicio/3, criterio/3, evolucion/4, minimos/5.
 :- discontiguous caso/3, paciente/8, enfermedad/3, evidencia/6, antecedente/5,
-                 declaracion/6, inicio/3.
+                 declaracion/6, inicio/3, criterio/3, evolucion/4, minimos/5.
 
 % Caso y paciente
 caso(caso1,
@@ -61,3 +61,34 @@ declaracion(caso1, d5, familiar, zona_con_casos,   si,        "En la casa hay mu
 inicio(caso1, e1, 1).
 inicio(caso1, e2, 1).
 inicio(caso1, e5, 3).
+
+% criterio(Caso, Enf, Id): el hallazgo Id (evidencia o antecedente) apoya a la enfermedad.
+% Sale de la columna "Apoya a" de casos.md.
+criterio(caso1, dengue,     e1).
+criterio(caso1, influenza,  e1).
+criterio(caso1, covid19,    e1).
+criterio(caso1, faringitis, e1).
+criterio(caso1, dengue,     e2).
+criterio(caso1, influenza,  e2).
+criterio(caso1, covid19,    e2).
+criterio(caso1, dengue,     e3).
+criterio(caso1, dengue,     e4).
+criterio(caso1, influenza,  e4).
+criterio(caso1, dengue,     e5).
+criterio(caso1, dengue,     e6).
+criterio(caso1, faringitis, e6).
+criterio(caso1, dengue,     e7).
+criterio(caso1, dengue,     e8).
+criterio(caso1, dengue,     e9).
+criterio(caso1, dengue,     e10).
+criterio(caso1, dengue,     a1).
+criterio(caso1, dengue,     a2).
+
+% evolucion(Caso, Enf, MinDias, MaxDias): duración compatible con la enfermedad.
+% R3: la fiebre del dengue dura de 2 a 7 días.
+evolucion(caso1, dengue, 2, 7).
+
+% minimos(Caso, Enf, Obligatorios, Alternativos, N): criterios mínimos (R4 del dengue).
+% Obligatorios: fiebre (e1) y picadura de zancudo (a2).
+% Alternativos: dolor muscular (e2), retroocular (e3), cefalea (e4) o erupción (e5); se piden al menos N.
+minimos(caso1, dengue, [e1, a2], [e2, e3, e4, e5], 2).
