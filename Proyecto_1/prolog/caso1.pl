@@ -124,7 +124,7 @@ sintoma_alarma(caso1, e8).
 umbral_alarma(caso1, e8, 100000).
 alarma_con(caso1, e8, [e1]).
 
-% Enfermedades asociadas o complicaciones (issue #14)
+% Enfermedades complicaciones por enfermedad
 % asociada(Caso, Enf, Otra): complicación o enfermedad que suele acompañar a Enf.
 asociada(caso1, dengue,     dengue_con_signos_de_alarma).
 asociada(caso1, dengue,     dengue_grave).
