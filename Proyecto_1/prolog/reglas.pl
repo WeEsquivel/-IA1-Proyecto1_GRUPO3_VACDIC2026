@@ -160,9 +160,9 @@ complicacion(Caso, Enf, Otra) :-
 
 % Medicamentos (issue #16)
 % El catálogo vive en medicamentos.pl: medicamento/6 e indicado/2.
-% En contraindicaciones se usan estos términos:
+% En contraindicaciones se usan términos compuestos o átomos del catálogo:
 %   alergia(Sustancia), embarazo, edad_menor(Anios), cronica(Enfermedad),
-%   diagnostico(Enfermedad)
+%   diagnostico(Enfermedad), o átomos planos (ej. dengue, penicilina).
 % En interacciones va la lista de medicamentos que el paciente no debe tomar a la vez.
 :- multifile medicamento/6, indicado/2, alternativa_de/2, requiere_medico/1.
 
@@ -212,6 +212,33 @@ razon_contra(Caso, diagnostico(Enf), Razon) :-
     diagnostico_probable(Caso, Enf),
     enfermedad(Caso, Enf, Nombre),
     format(string(Razon), "Contraindicado en ~w", [Nombre]).
+razon_contra(Caso, Sustancia, Razon) :-
+    atom(Sustancia),
+    Sustancia \== embarazo,
+    paciente(Caso, _, _, _, _, Alergias, _, _),
+    memberchk(Sustancia, Alergias),
+    legible(Sustancia, Texto),
+    format(string(Razon), "Alergia a ~w", [Texto]).
+razon_contra(Caso, Enfermedad, Razon) :-
+    atom(Enfermedad),
+    Enfermedad \== embarazo,
+    paciente(Caso, _, _, _, _, _, Cronicas, _),
+    memberchk(Enfermedad, Cronicas),
+    legible(Enfermedad, Texto),
+    format(string(Razon), "Contraindicado con ~w", [Texto]).
+razon_contra(Caso, Enf, Razon) :-
+    atom(Enf),
+    Enf \== embarazo,
+    diagnostico_probable(Caso, Enf),
+    enfermedad(Caso, Enf, Nombre),
+    format(string(Razon), "Contraindicado en ~w", [Nombre]).
+razon_contra(Caso, Tema, Razon) :-
+    atom(Tema),
+    Tema \== embarazo,
+    hallazgo(Caso, Id, Tema, _),
+    presente(Caso, Id),
+    legible(Tema, Texto),
+    format(string(Razon), "Contraindicado por ~w", [Texto]).
 
 % Medicamento seguro: se considera para el diagnóstico y no tiene
 % ninguna razón de descarte (negación).
