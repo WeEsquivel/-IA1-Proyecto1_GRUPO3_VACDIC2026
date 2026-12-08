@@ -26,7 +26,11 @@ PREDICADOS = [
 ]
 
 # Predicados que ya están implementados en reglas.pl: siempre se exigen.
-ENTREGADOS = {"candidata", "compatible", "cumple_minimos", "revelar", "reiniciar"}
+ENTREGADOS = {
+    "candidata", "compatible", "cumple_minimos", "excluida", "no_descartable", "alarma",
+    "referir_medico", "contradiccion", "probabilidad", "diagnostico_probable", "complicacion",
+    "med_seguro", "med_descartado", "alternativa", "revelar", "reiniciar",
+}
 
 # Cantidad de hechos por caso (sección 3 del contrato).
 HECHOS_POR_CASO = [("enfermedad", 3, 4), ("evidencia", 6, 10), ("antecedente", 5, 5), ("declaracion", 6, 5)]
