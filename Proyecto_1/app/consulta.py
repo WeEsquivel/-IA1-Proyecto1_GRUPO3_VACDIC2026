@@ -14,6 +14,8 @@ router = APIRouter()
 plantillas = Jinja2Templates(directory=BASE / "templates")
 
 Tipo = Literal["paciente", "familiar", "antecedentes"]
+Examen = Literal["examen", "pruebas"]
+TIPOS_EXAMEN = {"examen": "(Tipo = sintoma ; Tipo = signo)", "pruebas": "Tipo = prueba"}
 
 
 def declaraciones(filas):
@@ -26,6 +28,13 @@ def declaraciones(filas):
 def antecedentes(filas):
     return [
         {"id": f["Id"], "tema": f["Tema"], "valor": f["Valor"], "texto": f["Texto"]}
+        for f in filas
+    ]
+
+
+def hallazgos(filas):
+    return [
+        {"id": f["Id"], "tipo": f["Tipo"], "tema": f["Tema"], "valor": f["Valor"], "texto": f["Texto"]}
         for f in filas
     ]
 
@@ -142,3 +151,41 @@ def interrogar(caso: str = CASO, tipo: Tipo = Ruta(), motor: Motor = Depends(obt
     if tipo != "antecedentes":
         item["quien"] = tipo
     return {"caso": caso, "tipo": tipo, "revelado": item}
+
+
+def meta_examen(caso, examen, pendiente):
+    negacion = "\\+ " if pendiente else ""
+    return (
+        f"evidencia({caso}, Id, Tipo, Tema, Valor, Texto), {TIPOS_EXAMEN[examen]}, "
+        f"{negacion}descubierto({caso}, Id)"
+    )
+
+
+@router.get("/api/casos/{caso}/examen")
+def examen(caso: str = CASO, motor: Motor = Depends(obtener_motor)):
+    resultado = {"caso": caso}
+    pendientes = {}
+    for clave in TIPOS_EXAMEN:
+        resultado[clave] = hallazgos(consultar(motor, meta_examen(caso, clave, False)))
+        pendientes[clave] = len(consultar(motor, meta_examen(caso, clave, True)))
+    resultado["pendientes"] = pendientes
+    return resultado
+
+
+@router.post("/api/casos/{caso}/examinar/{tipo}")
+def examinar(caso: str = CASO, tipo: Examen = Ruta(), motor: Motor = Depends(obtener_motor)):
+    filas = consultar(motor, meta_examen(caso, tipo, True))
+    if not filas:
+        return {"caso": caso, "tipo": tipo, "revelado": None}
+    consultar(motor, f"revelar({caso}, {filas[0]['Id']})")
+    return {"caso": caso, "tipo": tipo, "revelado": hallazgos(filas[:1])[0]}
+
+
+@router.get("/api/casos/{caso}/linea-temporal")
+def linea_temporal(caso: str = CASO, motor: Motor = Depends(obtener_motor)):
+    filas = consultar(
+        motor,
+        f"evidencia({caso}, Id, Tipo, Tema, Valor, Texto), descubierto({caso}, Id), inicio({caso}, Id, Dia)",
+    )
+    eventos = [{**hallazgos([f])[0], "dia": f["Dia"]} for f in filas]
+    return {"caso": caso, "eventos": sorted(eventos, key=lambda e: e["dia"])}
