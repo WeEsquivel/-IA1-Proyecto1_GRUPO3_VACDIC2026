@@ -52,6 +52,29 @@
 .adm-reglas summary { cursor: pointer; font-weight: 700; }
 .adm-reglas pre { margin: 12px 0 0; padding: 16px; max-height: 420px; overflow: auto; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--control); font-size: 13px; line-height: 1.5; white-space: pre; }
 
+/* Casos clínicos */
+.adm-grupo { margin: 22px 0 0; padding: 0; border: 0; min-width: 0; }
+.adm-grupo legend { padding: 0; font-weight: 800; font-size: 16px; }
+.adm-grupo > .adm-ayuda { margin: 2px 0 10px; }
+.adm-fila { display: grid; gap: 8px; align-items: center; margin-top: 8px; }
+.adm-fila.una { grid-template-columns: 1fr; }
+.adm-fila.evidencia { grid-template-columns: 110px 150px 110px 1fr 80px; }
+.adm-fila.antecedente { grid-template-columns: 170px 110px 1fr; }
+.adm-fila.declaracion { grid-template-columns: 120px 170px 110px 1fr; }
+.adm-fila-cab { margin-top: 0; color: var(--suave); font-size: 13px; font-weight: 700; }
+.adm-fila input, .adm-fila select, .adm-rejilla select, .adm-rejilla input[type="number"] {
+  width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid #b9c7d3; border-radius: var(--control);
+  background: var(--blanco); color: var(--tinta); font: inherit;
+}
+.adm-fila input:focus-visible, .adm-fila select:focus-visible, .adm-rejilla select:focus-visible { outline: 3px solid var(--azul); outline-offset: 1px; }
+.adm-caja > .adm-grupo + .adm-grupo { margin-top: 26px; }
+
+@media (max-width: 960px) {
+  .adm-fila-cab { display: none; }
+  .adm-fila.evidencia, .adm-fila.antecedente, .adm-fila.declaracion { grid-template-columns: 1fr 1fr; padding: 12px 0; border-top: 1px solid var(--linea); }
+  .adm-fila.evidencia input:nth-child(4), .adm-fila.antecedente input:nth-child(3), .adm-fila.declaracion input:nth-child(4) { grid-column: 1 / -1; }
+}
+
 @media (max-width: 720px) {
   .adm-rejilla { grid-template-columns: 1fr; }
   .adm-celda { max-width: 180px; }

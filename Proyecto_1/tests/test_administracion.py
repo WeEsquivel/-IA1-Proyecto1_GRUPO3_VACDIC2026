@@ -7,13 +7,14 @@ import pytest
 pytest.importorskip("pyswip")
 
 from fastapi import FastAPI
+from pyswip import Prolog
 from fastapi.testclient import TestClient
 
 from app.administracion import router
 from app.api import obtener_motor
 from app.catalogo import Catalogo
 from app.motor import ErrorMotor, Motor
-from app.prolog_io import ErrorEscritura, cadena, escribir_y_recargar
+from app.prolog_io import ErrorEscritura, cadena, escribir_y_recargar, ruta_prolog
 
 CATALOGO = """% Catalogo de pruebas
 
@@ -67,7 +68,11 @@ def carpeta(tmp_path_factory):
     # misma ruta: volver a cargar un archivo reemplaza sus cláusulas anteriores.
     ruta = tmp_path_factory.mktemp("prolog")
     (ruta / "caso1.pl").write_text(CASO, encoding="utf-8")
-    return ruta
+    yield ruta
+    # Prolog es uno solo por proceso: sin esto, los hechos de prueba se quedan
+    # cargados y se suman a los de prolog/caso1.pl en las pruebas siguientes.
+    for archivo in ("caso1.pl", "medicamentos.pl"):
+        list(Prolog().query(f"unload_file({ruta_prolog(ruta / archivo)})"))
 
 
 @pytest.fixture
