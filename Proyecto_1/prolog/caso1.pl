@@ -3,9 +3,13 @@
 :- encoding(utf8).
 
 :- multifile caso/3, paciente/8, enfermedad/3, evidencia/6, antecedente/5,
-             declaracion/6, inicio/3, criterio/3, evolucion/4, minimos/5.
+             declaracion/6, inicio/3, criterio/3, evolucion/4, minimos/5,
+             exclusion/3, no_concluyente/4, sintoma_alarma/2, umbral_alarma/3,
+             alarma_con/3, asociada/3.
 :- discontiguous caso/3, paciente/8, enfermedad/3, evidencia/6, antecedente/5,
-                 declaracion/6, inicio/3, criterio/3, evolucion/4, minimos/5.
+                 declaracion/6, inicio/3, criterio/3, evolucion/4, minimos/5,
+                 exclusion/3, no_concluyente/4, sintoma_alarma/2, umbral_alarma/3,
+                 alarma_con/3, asociada/3.
 
 % Caso y paciente
 caso(caso1,
@@ -62,6 +66,7 @@ inicio(caso1, e1, 1).
 inicio(caso1, e2, 1).
 inicio(caso1, e5, 3).
 
+% Criterios de diagnóstico (issue #11)
 % criterio(Caso, Enf, Id): el hallazgo Id (evidencia o antecedente) apoya a la enfermedad.
 % Sale de la columna "Apoya a" de casos.md.
 criterio(caso1, dengue,     e1).
@@ -92,3 +97,40 @@ evolucion(caso1, dengue, 2, 7).
 % Obligatorios: fiebre (e1) y picadura de zancudo (a2).
 % Alternativos: dolor muscular (e2), retroocular (e3), cefalea (e4) o erupción (e5); se piden al menos N.
 minimos(caso1, dengue, [e1, a2], [e2, e3, e4, e5], 2).
+
+% Exclusión, no descartables y alarma (issue #12)
+% exclusion(Caso, Enf, Id): la enfermedad se descarta cuando TODOS sus hallazgos
+% de exclusión ya se descubrieron y ninguno está presente (negación).
+% R5: faringitis se descarta si no hay exudado ni ganglios (e7).
+% R6: influenza se descarta si el antígeno es negativo (e10) y no hay tos (e6).
+% Dengue se descartaría con NS1 no positiva (e9) y sin zona con casos (a1) ni zancudos (a2).
+% COVID-19 no tiene exclusión: un antígeno negativo no la descarta (R7).
+exclusion(caso1, faringitis, e7).
+exclusion(caso1, influenza,  e10).
+exclusion(caso1, influenza,  e6).
+exclusion(caso1, dengue,     e9).
+exclusion(caso1, dengue,     a1).
+exclusion(caso1, dengue,     a2).
+
+% no_concluyente(Caso, Enf, Id, Motivo): el hallazgo Id no alcanza para descartar la enfermedad.
+% R7: un antígeno negativo (e10) no descarta COVID-19.
+no_concluyente(caso1, covid19, e10, "Un antígeno negativo solo no descarta COVID-19").
+
+% sintoma_alarma(Caso, Id): hallazgo que obliga a referir al médico.
+% umbral_alarma(Caso, Id, Limite): solo es alarma si su valor es menor que Limite.
+% alarma_con(Caso, Id, Ids): solo es alarma si esos otros hallazgos también están presentes.
+% R9: fiebre (e1) con plaquetas (e8) menores de 100 000.
+sintoma_alarma(caso1, e8).
+umbral_alarma(caso1, e8, 100000).
+alarma_con(caso1, e8, [e1]).
+
+% Enfermedades asociadas o complicaciones (issue #14)
+% asociada(Caso, Enf, Otra): complicación o enfermedad que suele acompañar a Enf.
+asociada(caso1, dengue,     dengue_con_signos_de_alarma).
+asociada(caso1, dengue,     dengue_grave).
+asociada(caso1, influenza,  neumonia).
+asociada(caso1, influenza,  sinusitis).
+asociada(caso1, covid19,    neumonia_viral).
+asociada(caso1, covid19,    sintomas_prolongados).
+asociada(caso1, faringitis, absceso_amigdalas).
+asociada(caso1, faringitis, fiebre_reumatica).
