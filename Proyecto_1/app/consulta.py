@@ -4,6 +4,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Path as Ruta, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel, Field
 
 from app.api import CASO, consultar, obtener_motor
 from app.motor import Motor
@@ -189,3 +190,88 @@ def linea_temporal(caso: str = CASO, motor: Motor = Depends(obtener_motor)):
     )
     eventos = [{**hallazgos([f])[0], "dia": f["Dia"]} for f in filas]
     return {"caso": caso, "eventos": sorted(eventos, key=lambda e: e["dia"])}
+
+
+class Propuesta(BaseModel):
+    enfermedad: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
+
+
+def reglas_de(motor, caso, conclusion):
+    filas = consultar(motor, f"explicacion({caso}, {conclusion}, Reglas), member(regla(N, T), Reglas)")
+    return [{"nombre": f["N"], "texto": f["T"]} for f in filas]
+
+
+def nombre_enfermedad(motor, caso, enfermedad):
+    filas = consultar(motor, f"enfermedad({caso}, {enfermedad}, Nombre)")
+    return filas[0]["Nombre"] if filas else enfermedad
+
+
+def nombre_medicamento(motor, med):
+    filas = consultar(motor, f"medicamento({med}, Nombre, _, _, _, _)")
+    return filas[0]["Nombre"] if filas else med
+
+
+@router.get("/api/casos/{caso}/resultado")
+def resultado(caso: str = CASO, motor: Motor = Depends(obtener_motor)):
+    probable = consultar(motor, f"diagnostico_probable({caso}, E)")
+    sistema = None
+    if probable:
+        enf = probable[0]["E"]
+        sistema = {
+            "id": enf,
+            "nombre": nombre_enfermedad(motor, caso, enf),
+            "reglas": reglas_de(motor, caso, f"diagnostico({enf})"),
+        }
+    niveles = consultar(motor, f"probabilidad({caso}, E, Nivel)")
+    seguros = [
+        {
+            "id": f["M"],
+            "nombre": nombre_medicamento(motor, f["M"]),
+            "reglas": reglas_de(motor, caso, f"medicamento_seguro({f['M']})"),
+        }
+        for f in consultar(motor, f"med_seguro({caso}, M)")
+    ]
+    alternativas = {
+        f["D"]: f["A"] for f in consultar(motor, f"alternativa({caso}, D, A)")
+    }
+    descartados = [
+        {
+            "id": f["M"],
+            "nombre": nombre_medicamento(motor, f["M"]),
+            "motivo": f["Motivo"],
+            "alternativa": alternativas.get(f["M"]),
+            "reglas": reglas_de(motor, caso, f"medicamento_descartado({f['M']})"),
+        }
+        for f in consultar(motor, f"med_descartado({caso}, M, Motivo)")
+    ]
+    referir = [f["Motivo"] for f in consultar(motor, f"referir_medico({caso}, Motivo)")]
+    return {
+        "caso": caso,
+        "sistema": sistema,
+        "probabilidades": [
+            {"id": f["E"], "nombre": nombre_enfermedad(motor, caso, f["E"]), "nivel": f["Nivel"]}
+            for f in niveles
+        ],
+        "seguros": seguros,
+        "descartados": descartados,
+        "referir": referir,
+    }
+
+
+@router.post("/api/casos/{caso}/diagnosticar")
+def diagnosticar(propuesta: Propuesta, caso: str = CASO, motor: Motor = Depends(obtener_motor)):
+    enf = propuesta.enfermedad
+    if not consultar(motor, f"candidata({caso}, {enf})"):
+        raise HTTPException(status_code=422, detail="La enfermedad no es candidata de este caso")
+    probable = consultar(motor, f"diagnostico_probable({caso}, E)")
+    coincide = bool(consultar(motor, f"diagnostico_probable({caso}, {enf})"))
+    return {
+        "caso": caso,
+        "elegido": {"id": enf, "nombre": nombre_enfermedad(motor, caso, enf)},
+        "sistema": (
+            {"id": probable[0]["E"], "nombre": nombre_enfermedad(motor, caso, probable[0]["E"])}
+            if probable
+            else None
+        ),
+        "coincide": coincide,
+    }
