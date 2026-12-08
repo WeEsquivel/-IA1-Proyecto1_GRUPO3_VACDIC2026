@@ -14,6 +14,7 @@ Pruebas automatizadas del sistema, escritas con [pytest](https://docs.pytest.org
 | `test_api.py` | 8 | La aplicación (`app/main.py`): `/salud` y `/` responden 200, el motor queda cargado al arrancar, y un caso o un hallazgo con formato inválido se rechaza con 422. |
 | `test_api_rutas.py` | 20 | Las rutas de `app/api.py` con un motor simulado: el JSON de cada ruta coincide con `docs/contrato.md`, la API pide a Prolog el predicado correcto, un error del motor responde 503 y los valores peligrosos (`e1);halt(`, `caso1;halt`) se rechazan con 422 antes de llegar a Prolog. |
 | `test_contrato.py` | 30 | El contrato con Prolog (`docs/contrato.md`): que existan los 18 predicados que consulta Python y que cada caso tenga la cantidad de hechos acordada. **Se omiten (skipped) mientras no existan `reglas.pl` y `caso1.pl` a `caso3.pl`**, y se activan solas cuando se suban. |
+| `test_contradicciones.py` | 17 | La detección de contradicciones (issue #13, regla R8, `prolog/contradicciones.pl`): detecta declaración contra declaración, declaración contra evidencia y declaración contra antecedente, devuelve las dos partes, no repite la pareja, solo cuenta lo ya descubierto y no mezcla casos. 14 corren siempre con casos de ejemplo en un proceso aparte de SWI-Prolog. **3 se omiten (skipped) hasta que existan `reglas.pl` y los casos reales**, y comprueban las contradicciones que fija `docs/casos.md` para cada caso. |
 
 Las pruebas de `test_motor.py`, `test_api.py` y `test_api_rutas.py` no dependen de las reglas reales. Usan archivos temporales, predicados de prueba o un motor simulado, para no romperse cuando cambie la base de conocimiento.
 
@@ -69,8 +70,8 @@ Siempre desde `Proyecto_1`, con el entorno activado:
 ## Cómo leer el resultado
 
 - Un punto (`.`) es una prueba que pasó. `F` es una que falló, `E` es un error al prepararla y `s` es una omitida.
-- Al final aparece un resumen, por ejemplo `38 passed, 30 skipped`. Si hay fallos, aparece `1 failed, 37 passed` y el detalle de cada uno con la línea que falló.
-- Las pruebas omitidas (skipped) no cuentan como fallo. Las de `test_contrato.py` se omiten hasta que existan los archivos de Prolog.
+- Al final aparece un resumen, por ejemplo `70 passed, 33 skipped`. Si hay fallos, aparece `1 failed, 69 passed` y el detalle de cada uno con la línea que falló.
+- Las pruebas omitidas (skipped) no cuentan como fallo. Las de `test_contrato.py` y las de casos reales de `test_contradicciones.py` se omiten hasta que existan los archivos de Prolog.
 - El código de salida es 0 solo si todo pasó. Con eso el CI marca el check en verde o en rojo.
 - El aviso `Failed to stop Prolog threads` al terminar es normal y no indica un error.
 
