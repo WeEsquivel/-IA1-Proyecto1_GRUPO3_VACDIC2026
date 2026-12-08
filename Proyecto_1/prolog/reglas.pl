@@ -51,8 +51,9 @@ compatible_sintomas(Caso, Enf) :-
     candidata(Caso, Enf),
     findall(Id,
             ( criterio(Caso, Enf, Id),
-              evidencia(Caso, Id, Tipo, _, _, _),
-              memberchk(Tipo, [sintoma, signo]) ),
+              evidencia(Caso, Id, Tipo, _, _, T),
+              memberchk(Tipo, [sintoma, signo]),
+              string(T) ),
             Ids),
     contar_criterios(Caso, Ids, N),
     N >= 3.
@@ -159,9 +160,9 @@ complicacion(Caso, Enf, Otra) :-
 
 % Medicamentos (issue #16)
 % El catálogo vive en medicamentos.pl: medicamento/6 e indicado/2.
-% En contraindicaciones se usan estos términos:
+% En contraindicaciones se usan términos compuestos o átomos del catálogo:
 %   alergia(Sustancia), embarazo, edad_menor(Anios), cronica(Enfermedad),
-%   diagnostico(Enfermedad)
+%   diagnostico(Enfermedad), o átomos planos (ej. dengue, penicilina).
 % En interacciones va la lista de medicamentos que el paciente no debe tomar a la vez.
 :- multifile medicamento/6, indicado/2, alternativa_de/2, requiere_medico/1.
 
@@ -211,6 +212,33 @@ razon_contra(Caso, diagnostico(Enf), Razon) :-
     diagnostico_probable(Caso, Enf),
     enfermedad(Caso, Enf, Nombre),
     format(string(Razon), "Contraindicado en ~w", [Nombre]).
+razon_contra(Caso, Sustancia, Razon) :-
+    atom(Sustancia),
+    Sustancia \== embarazo,
+    paciente(Caso, _, _, _, _, Alergias, _, _),
+    memberchk(Sustancia, Alergias),
+    legible(Sustancia, Texto),
+    format(string(Razon), "Alergia a ~w", [Texto]).
+razon_contra(Caso, Enfermedad, Razon) :-
+    atom(Enfermedad),
+    Enfermedad \== embarazo,
+    paciente(Caso, _, _, _, _, _, Cronicas, _),
+    memberchk(Enfermedad, Cronicas),
+    legible(Enfermedad, Texto),
+    format(string(Razon), "Contraindicado con ~w", [Texto]).
+razon_contra(Caso, Enf, Razon) :-
+    atom(Enf),
+    Enf \== embarazo,
+    diagnostico_probable(Caso, Enf),
+    enfermedad(Caso, Enf, Nombre),
+    format(string(Razon), "Contraindicado en ~w", [Nombre]).
+razon_contra(Caso, Tema, Razon) :-
+    atom(Tema),
+    Tema \== embarazo,
+    hallazgo(Caso, Id, Tema, _),
+    presente(Caso, Id),
+    legible(Tema, Texto),
+    format(string(Razon), "Contraindicado por ~w", [Texto]).
 
 % Medicamento seguro: se considera para el diagnóstico y no tiene
 % ninguna razón de descarte (negación).
@@ -305,11 +333,219 @@ referir_medico(Caso, "No hay un medicamento seguro para este diagnóstico") :-
     diagnostico_probable(Caso, _),
     \+ med_seguro(Caso, _).
 
-% Predicados del contrato que todavía no se implementan.
-% Se declaran vacíos para que test_contrato.py los encuentre.
-% Al implementar cada uno, borrarlo de esta lista.
-%   #17: explicacion/3
-:- dynamic explicacion/3, pista/2.
+% Explicación de reglas activadas
+% explicacion(+Caso, ?Conclusion, -Reglas)
+% Conclusiones soportadas (docs/contrato.md, sección 5):
+%   - diagnostico(Enf)
+%   - descartada(Enf)
+%   - contradiccion(A, B)
+%   - medicamento_seguro(Med)
+%   - medicamento_descartado(Med)
+% Reglas es una lista de términos regla(Nombre, Texto).
+
+explicacion(Caso, diagnostico(Enf), Reglas) :-
+    diagnostico_probable(Caso, Enf),
+    findall(R, regla_diagnostico(Caso, Enf, R), Reglas),
+    Reglas \== [].
+
+explicacion(Caso, descartada(Enf), Reglas) :-
+    excluida(Caso, Enf, Motivo),
+    findall(R, regla_descartada(Caso, Enf, Motivo, R), Reglas),
+    Reglas \== [].
+
+explicacion(Caso, contradiccion(A, B), Reglas) :-
+    contradiccion(Caso, A, B),
+    findall(R, regla_contradiccion(Caso, A, B, R), Reglas),
+    Reglas \== [].
+
+explicacion(Caso, medicamento_seguro(Med), Reglas) :-
+    med_seguro(Caso, Med),
+    findall(R, regla_med_seguro(Caso, Med, R), Reglas),
+    Reglas \== [].
+
+explicacion(Caso, medicamento_descartado(Med), Reglas) :-
+    med_descartado(Caso, Med, _),
+    findall(R, regla_med_descartado(Caso, Med, R), Reglas),
+    Reglas \== [].
+
+% Reglas que justifican el diagnóstico más probable.
+regla_diagnostico(Caso, Enf, regla(compatibilidad_sintomas, Texto)) :-
+    compatible_sintomas(Caso, Enf),
+    findall(T,
+            ( criterio(Caso, Enf, Id),
+              evidencia(Caso, Id, Tipo, _, _, T),
+              memberchk(Tipo, [sintoma, signo]),
+              presente(Caso, Id) ),
+            Textos),
+    atomic_list_concat(Textos, ', ', Lista),
+    format(string(Texto), "Cumple compatibilidad por síntomas con: ~w", [Lista]).
+
+regla_diagnostico(Caso, Enf, regla(compatibilidad_antecedentes, Texto)) :-
+    compatible_antecedentes(Caso, Enf),
+    findall(T,
+            ( criterio(Caso, Enf, Id),
+              antecedente(Caso, Id, _, _, T),
+              presente(Caso, Id) ),
+            Textos),
+    atomic_list_concat(Textos, ', ', Lista),
+    format(string(Texto), "Cumple compatibilidad por antecedentes con: ~w", [Lista]).
+
+regla_diagnostico(Caso, Enf, regla(compatibilidad_evolucion, Texto)) :-
+    compatible_evolucion(Caso, Enf),
+    duracion_observada(Caso, Dias),
+    evolucion(Caso, Enf, Min, Max),
+    format(string(Texto),
+           "Evolución de ~w días compatible con el rango esperado (~w a ~w días)",
+           [Dias, Min, Max]).
+
+regla_diagnostico(Caso, Enf, regla(criterios_minimos, Texto)) :-
+    cumple_minimos(Caso, Enf),
+    minimos(Caso, Enf, Obligatorios, Alternativos, N),
+    findall(T, (member(Id, Obligatorios), texto_hallazgo(Caso, Id, T)), TextosOblig),
+    findall(T, (member(Id, Alternativos), presente(Caso, Id), texto_hallazgo(Caso, Id, T)), TextosAlt),
+    atomic_list_concat(TextosOblig, ', ', ListaOblig),
+    atomic_list_concat(TextosAlt, ', ', ListaAlt),
+    format(string(Texto),
+           "Cumple criterios obligatorios (~w) y ~w o más criterios alternativos (~w)",
+           [ListaOblig, N, ListaAlt]).
+
+regla_diagnostico(_, _, regla(exclusion, "Ningún criterio de exclusión se cumple")).
+
+regla_diagnostico(Caso, Enf, regla(diagnostico_mas_probable, Texto)) :-
+    enfermedad(Caso, Enf, Nombre),
+    puntaje(Caso, Enf, P),
+    probabilidad(Caso, Enf, Nivel),
+    format(string(Texto),
+           "~w obtuvo el mayor puntaje (~w criterios apoyados) con probabilidad ~w",
+           [Nombre, P, Nivel]).
+
+regla_diagnostico(Caso, _, regla(alarma_clinica, Motivo)) :-
+    alarma(Caso, Id),
+    texto_hallazgo(Caso, Id, TextoHallazgo),
+    string_concat("Síntoma de alarma detectado: ", TextoHallazgo, Motivo).
+
+% Reglas que justifican el descarte de una enfermedad candidata.
+regla_descartada(Caso, Enf, Motivo, regla(criterio_exclusion, Texto)) :-
+    enfermedad(Caso, Enf, Nombre),
+    format(string(Texto),
+           "Se descarta ~w por criterio de exclusión (negación): ~w",
+           [Nombre, Motivo]).
+
+regla_descartada(Caso, Enf, _, regla(sin_compatibilidad, "No cumple compatibilidad por síntomas, antecedentes ni evolución")) :-
+    \+ compatible_por(Caso, Enf, _).
+
+regla_descartada(_, _, _, regla(probabilidad_baja, "Al estar excluida, su nivel de probabilidad se asigna como baja")).
+
+% Reglas que justifican una contradicción detectada.
+regla_contradiccion(Caso, A, B, regla(unificacion_tema, Texto)) :-
+    declaracion(Caso, A, _, Tema, _, _),
+    legible(Tema, TemaLegible),
+    format(string(Texto),
+           "Ambos hallazgos (~w y ~w) se refieren al mismo tema: ~w",
+           [A, B, TemaLegible]).
+
+regla_contradiccion(Caso, A, B, regla(contradiccion_declaraciones, Texto)) :-
+    declaracion(Caso, A, QuienA, Tema, ValorA, TextoA),
+    declaracion(Caso, B, QuienB, Tema, ValorB, TextoB),
+    format(string(Texto),
+           "La declaración ~w (~w: \"~w\") afirma '~w', lo cual contradice la declaración ~w (~w: \"~w\") que afirma '~w'",
+           [A, QuienA, TextoA, ValorA, B, QuienB, TextoB, ValorB]).
+
+regla_contradiccion(Caso, A, B, regla(contradiccion_evidencia, Texto)) :-
+    declaracion(Caso, A, QuienA, Tema, ValorA, TextoA),
+    evidencia(Caso, B, _, Tema, ValorB, TextoB),
+    format(string(Texto),
+           "La declaración ~w (~w: \"~w\") afirma '~w', pero la evidencia clínica ~w (\"~w\") registra '~w'",
+           [A, QuienA, TextoA, ValorA, B, TextoB, ValorB]).
+
+regla_contradiccion(Caso, A, B, regla(contradiccion_antecedente, Texto)) :-
+    declaracion(Caso, A, QuienA, Tema, ValorA, TextoA),
+    antecedente(Caso, B, Tema, ValorB, TextoB),
+    format(string(Texto),
+           "La declaración ~w (~w: \"~w\") afirma '~w', pero el antecedente ~w (\"~w\") registra '~w'",
+           [A, QuienA, TextoA, ValorA, B, TextoB, ValorB]).
+
+% Reglas que justifican un medicamento seguro.
+regla_med_seguro(Caso, Med, regla(indicacion_terapeutica, Texto)) :-
+    diagnostico_probable(Caso, Enf),
+    enfermedad(Caso, Enf, NombreEnf),
+    medicamento(Med, Principio, _, _, _, _),
+    format(string(Texto),
+           "~w está indicado para el diagnóstico más probable (~w)",
+           [Principio, NombreEnf]).
+
+regla_med_seguro(Caso, Med, regla(sin_contraindicaciones, Texto)) :-
+    medicamento(Med, Principio, _, _, _, Dosis),
+    paciente(Caso, NombrePac, _, _, _, _, _, _),
+    format(string(Texto),
+           "~w no presenta alergias, contraindicaciones ni interacciones para ~w (dosis de referencia: ~w)",
+           [Principio, NombrePac, Dosis]).
+
+% Reglas que justifican el descarte de un medicamento.
+regla_med_descartado(Caso, Med, regla(indicacion_terapeutica, Texto)) :-
+    diagnostico_probable(Caso, Enf),
+    enfermedad(Caso, Enf, NombreEnf),
+    medicamento(Med, Principio, _, _, _, _),
+    format(string(Texto),
+           "~w se evaluó por estar indicado para ~w",
+           [Principio, NombreEnf]).
+
+regla_med_descartado(Caso, Med, regla(descarte_farmacologico, Texto)) :-
+    medicamento(Med, Principio, _, _, _, _),
+    razon_descarte(Caso, Med, Razon),
+    format(string(Texto), "Se descarta ~w: ~w", [Principio, Razon]).
+
+regla_med_descartado(Caso, Med, regla(NombreRegla, Texto)) :-
+    alternativa(Caso, Med, Alterno),
+    (   Alterno == referir_medico
+    ->  NombreRegla = referir_medico,
+        Texto = "Sin alternativa segura sin supervisión; se recomienda referir a un médico"
+    ;   medicamento(Alterno, PrincipioAlt, _, _, _, _),
+        NombreRegla = alternativa_terapeutica,
+        format(string(Texto), "Alternativa segura con otro principio activo: ~w", [PrincipioAlt])
+    ).
+
+% Sistema de pistas según lo ya descubierto (contrato sección 4)
+%   pista(+Caso, -Texto)
+
+pista(Caso, Texto) :-
+    caso(Caso, _, _),
+    (   evidencia(Caso, Id, prueba, Tema, _, _),
+        \+ descubierto(Caso, Id)
+    ->  legible(Tema, TemaLegible),
+        format(string(Texto),
+               "Considera solicitar la prueba pendiente relacionada con: ~w",
+               [TemaLegible])
+    ;   evidencia(Caso, Id, Tipo, Tema, _, _),
+        memberchk(Tipo, [sintoma, signo]),
+        \+ descubierto(Caso, Id)
+    ->  legible(Tema, TemaLegible),
+        format(string(Texto),
+               "Aún quedan hallazgos clínicos por examinar; revisa: ~w",
+               [TemaLegible])
+    ;   antecedente(Caso, Id, Tema, _, _),
+        \+ descubierto(Caso, Id)
+    ->  legible(Tema, TemaLegible),
+        format(string(Texto),
+               "Investiga los antecedentes del paciente respecto a: ~w",
+               [TemaLegible])
+    ;   declaracion(Caso, Id, Quien, Tema, _, _),
+        \+ descubierto(Caso, Id)
+    ->  legible(Tema, TemaLegible),
+        format(string(Texto),
+               "Falta interrogar a ~w sobre: ~w",
+               [Quien, TemaLegible])
+    ;   contradiccion(Caso, A, B)
+    ->  format(string(Texto),
+               "Ya descubriste toda la información; revisa la contradicción entre ~w y ~w antes de concluir",
+               [A, B])
+    ;   diagnostico_probable(Caso, Enf),
+        enfermedad(Caso, Enf, NombreEnf)
+    ->  format(string(Texto),
+               "Ya reuniste todas las evidencias; verifica los criterios de ~w para emitir tu diagnóstico",
+               [NombreEnf])
+    ;   Texto = "Revisa las enfermedades candidatas y sus criterios de diagnóstico"
+    ).
 
 % Detección de contradicciones (#13): ver contradicciones.pl
 :- include(contradicciones).
