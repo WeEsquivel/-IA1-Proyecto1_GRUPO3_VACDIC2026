@@ -66,14 +66,19 @@ NUEVO = {
 def carpeta(tmp_path_factory):
     # pyswip usa un solo motor Prolog por proceso, así que se reutiliza siempre la
     # misma ruta: volver a cargar un archivo reemplaza sus cláusulas anteriores.
+    from pyswip import Prolog
+
     ruta = tmp_path_factory.mktemp("prolog")
     (ruta / "caso1.pl").write_text(CASO, encoding="utf-8")
     yield ruta
+
     # Prolog es uno solo por proceso: sin esto, los hechos de prueba se quedan
     # cargados y se suman a los de prolog/caso1.pl en las pruebas siguientes.
-    for archivo in ("caso1.pl", "caso2.pl", "medicamentos.pl"):
-        list(Prolog().query(f"unload_file({ruta_prolog(ruta / archivo)})"))
-
+    prolog = Prolog()
+    for archivo in ("caso1.pl", "caso2.pl", "caso3.pl", "medicamentos.pl"):
+        objetivo = ruta / archivo
+        if objetivo.is_file():
+            list(prolog.query(f"unload_file('{objetivo.as_posix()}')"))
 
 @pytest.fixture
 def entorno(carpeta):
