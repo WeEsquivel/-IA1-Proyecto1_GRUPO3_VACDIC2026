@@ -20,7 +20,9 @@ Las pruebas de `test_motor.py`, `test_api.py` y `test_api_rutas.py` no dependen 
 
 `test_prolog.py` y `test_poc.py` sí usan `prolog/prueba.pl` y esperan `dengue` como mejor diagnóstico. Si ese archivo se reemplaza o se borra, hay que actualizar esas pruebas en el mismo pull request.
 
-`test_contrato.py` fija lo que el equipo acordó en `docs/contrato.md`. Si falla, hay dos opciones: corregir los archivos de Prolog para que cumplan el contrato, o actualizar el contrato y esta prueba juntos, avisando al equipo.
+`test_contrato.py` fija lo que el equipo acordó en `docs/contrato.md`. Las reglas se entregan por partes, así que un predicado que todavía no existe en `reglas.pl` aparece como pendiente (`xfailed`) y no rompe el CI. Los predicados de la lista `ENTREGADOS` del archivo sí se exigen siempre: al entregar uno nuevo, se agrega a esa lista en el mismo pull request. Si una prueba falla, hay dos opciones: corregir los archivos de Prolog para que cumplan el contrato, o actualizar el contrato y esta prueba juntos, avisando al equipo.
+
+Para ver qué falta por entregar: `pytest tests/test_contrato.py -rx`. Para exigir el contrato completo antes de una entrega: `$env:CONTRATO_ESTRICTO=1; pytest` en PowerShell, o `CONTRATO_ESTRICTO=1 pytest` en Linux.
 
 ## Requisitos
 
@@ -70,8 +72,8 @@ Siempre desde `Proyecto_1`, con el entorno activado:
 ## Cómo leer el resultado
 
 - Un punto (`.`) es una prueba que pasó. `F` es una que falló, `E` es un error al prepararla y `s` es una omitida.
-- Al final aparece un resumen, por ejemplo `70 passed, 33 skipped`. Si hay fallos, aparece `1 failed, 69 passed` y el detalle de cada uno con la línea que falló.
-- Las pruebas omitidas (skipped) no cuentan como fallo. Las de `test_contrato.py` y las de casos reales de `test_contradicciones.py` se omiten hasta que existan los archivos de Prolog.
+- Al final aparece un resumen, por ejemplo `132 passed, 10 skipped`. Si hay fallos, aparece `1 failed, 131 passed` y el detalle de cada uno con la línea que falló.
+- Las pruebas omitidas (skipped) y las pendientes (`xfailed`) no cuentan como fallo. Las de `test_contrato.py` y las de casos reales de `test_contradicciones.py` se omiten hasta que existan los archivos de Prolog.
 - El código de salida es 0 solo si todo pasó. Con eso el CI marca el check en verde o en rojo.
 - El aviso `Failed to stop Prolog threads` al terminar es normal y no indica un error.
 
