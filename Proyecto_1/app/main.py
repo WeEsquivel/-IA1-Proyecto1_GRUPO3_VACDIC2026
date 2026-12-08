@@ -3,6 +3,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from app.api import router
@@ -23,6 +24,7 @@ async def ciclo_de_vida(app: FastAPI):
 app = FastAPI(title="Logic Detective: Diagnóstico y Farmacia", lifespan=ciclo_de_vida)
 app.include_router(router)
 app.include_router(consulta)
+app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 plantillas = Jinja2Templates(directory=BASE / "templates")
 
 
@@ -33,4 +35,4 @@ def salud():
 
 @app.get("/", response_class=HTMLResponse)
 def inicio(request: Request):
-    return plantillas.TemplateResponse(request, "inicio.html")
+    return plantillas.TemplateResponse(request, "inicio.html", {"seccion": "inicio"})

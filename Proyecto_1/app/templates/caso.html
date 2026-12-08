@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block titulo %}Sala de consulta{% endblock %}
+{% block encabezado %}Sala de consulta{% endblock %}
+{% block principal %}
+<div class="pagina">
+  <p class="error" id="error" hidden></p>
+
+  <div class="encabezado-pagina">
+    <h2 id="nombre-caso"></h2>
+    <p class="intro" id="motivo"></p>
+  </div>
+
+  <div class="sala">
+    <aside class="caja sala-lateral">
+      <h3 class="caja-titulo">Paciente</h3>
+      <dl class="datos" id="paciente"></dl>
+      <button type="button" class="boton claro reiniciar" id="btn-reiniciar">Reiniciar caso</button>
+    </aside>
+
+    <div class="sala-principal">
+      <section class="caja">
+        <h3 class="caja-titulo">Interrogatorio</h3>
+        <p class="caja-texto">Cada pregunta revela una pieza de información del caso.</p>
+        <div class="acciones">
+          <button type="button" class="boton" id="btn-paciente">Preguntar al paciente</button>
+          <button type="button" class="boton claro" id="btn-familiar">Preguntar a un familiar</button>
+          <button type="button" class="boton claro" id="btn-antecedentes">Revisar antecedentes</button>
+        </div>
+        <div class="registro" id="registro"></div>
+      </section>
+
+      <section class="caja">
+        <h3 class="caja-titulo">Enfermedades candidatas</h3>
+        <div class="candidatas" id="candidatas"></div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const caso = {{ caso | tojson }};
+  const base = "/api/casos/" + caso;
+  const aviso = document.getElementById("error");
+  const botones = {
+    paciente: document.getElementById("btn-paciente"),
+    familiar: document.getElementById("btn-familiar"),
+    antecedentes: document.getElementById("btn-antecedentes"),
+  };
+
+  function mostrarError(mensaje) {
+    aviso.hidden = !mensaje;
+    aviso.textContent = mensaje || "";
+  }
+
+  function unir(valores, vacio) {
+    return valores && valores.length ? valores.join(", ") : vacio;
+  }
+
+  function pintarPaciente(p) {
+    const dl = document.getElementById("paciente");
+    dl.replaceChildren();
+    if (!p) return;
+    [
+      ["Nombre", p.nombre, ""],
+      ["Edad", p.edad + " años", ""],
+      ["Peso", p.peso_kg + " kg", ""],
+      ["Embarazo", p.embarazo === "si" ? "Sí" : "No", ""],
+      ["Alergias", unir(p.alergias, "Ninguna conocida"), p.alergias.length ? "alergia" : ""],
+      ["Enfermedades crónicas", unir(p.cronicas, "Ninguna"), ""],
+      ["Medicamentos actuales", unir(p.medicamentos_actuales, "Ninguno"), ""],
+    ].forEach(function (fila) {
+      const grupo = crear("div");
+      grupo.appendChild(crear("dt", fila[0]));
+      grupo.appendChild(crear("dd", String(fila[1]), fila[2]));
+      dl.appendChild(grupo);
+    });
+  }
+
+  function entrada(clase, etiqueta, contenido) {
+    const item = crear("div", undefined, "item");
+    item.append(crear("span", etiqueta, "etiqueta " + clase), crear("span", contenido));
+    return item;
+  }
+
+  function pintarInterrogatorio(datos) {
+    const registro = document.getElementById("registro");
+    registro.replaceChildren();
+    datos.declaraciones.forEach(function (d) {
+      const familiar = d.quien === "familiar";
+      registro.appendChild(entrada(familiar ? "familiar" : "", familiar ? "Familiar" : "Paciente", d.texto));
+    });
+    datos.antecedentes.forEach(function (a) {
+      registro.appendChild(entrada("antecedente", "Antecedente", a.texto));
+    });
+    if (!registro.children.length) registro.appendChild(crear("p", "Todavía no has interrogado a nadie.", "vacio"));
+    Object.keys(botones).forEach(function (tipo) {
+      botones[tipo].disabled = datos.pendientes[tipo] === 0;
+    });
+  }
+
+  async function actualizar() {
+    pintarInterrogatorio(await pedir(base + "/interrogatorio"));
+  }
+
+  async function accion(peticion) {
+    mostrarError("");
+    const todos = Object.values(botones).concat(document.getElementById("btn-reiniciar"));
+    todos.forEach(function (b) { b.disabled = true; });
+    try {
+      await peticion();
+      await actualizar();
+    } catch (error) {
+      mostrarError(error.message);
+    }
+    document.getElementById("btn-reiniciar").disabled = false;
+    if (aviso.hidden === false) Object.values(botones).forEach(function (b) { b.disabled = false; });
+  }
+
+  async function iniciar() {
+    try {
+      const [datos, interrogatorio] = await Promise.all([pedir(base), pedir(base + "/interrogatorio")]);
+      texto(document.getElementById("nombre-caso"), datos.nombre);
+      texto(document.getElementById("motivo"), datos.motivo);
+      pintarPaciente(datos.paciente);
+      const candidatas = document.getElementById("candidatas");
+      candidatas.replaceChildren();
+      datos.candidatas.forEach(function (c) { candidatas.appendChild(crear("div", c.nombre)); });
+      if (!datos.candidatas.length) candidatas.appendChild(crear("p", "Sin enfermedades candidatas.", "vacio"));
+      pintarInterrogatorio(interrogatorio);
+    } catch (error) {
+      mostrarError(error.message);
+    }
+  }
+
+  Object.keys(botones).forEach(function (tipo) {
+    botones[tipo].addEventListener("click", function () {
+      accion(function () { return pedir(base + "/interrogar/" + tipo, { method: "POST" }); });
+    });
+  });
+  document.getElementById("btn-reiniciar").addEventListener("click", function () {
+    accion(function () { return pedir(base + "/reiniciar", { method: "POST" }); });
+  });
+  iniciar();
+</script>
+{% endblock %}

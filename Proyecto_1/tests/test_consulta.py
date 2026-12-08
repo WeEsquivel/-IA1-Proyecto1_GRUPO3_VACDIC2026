@@ -46,15 +46,42 @@ def usar(motor):
     return motor
 
 
-def test_pagina_de_consulta(cliente):
-    respuesta = cliente.get("/consulta")
+@pytest.mark.parametrize("ruta, texto", [
+    ("/", "Casos clínicos disponibles"),
+    ("/consulta", "Selecciona un caso"),
+    ("/consulta/caso1", "Sala de consulta"),
+    ("/medicamentos", "Catálogo de medicamentos"),
+    ("/administracion", "Base de conocimiento"),
+    ("/administracion", "Casos clínicos"),
+])
+def test_paginas(cliente, ruta, texto):
+    respuesta = cliente.get(ruta)
     assert respuesta.status_code == 200
-    assert "Selecciona un caso" in respuesta.text
+    assert texto in respuesta.text
+    assert "/static/estilos.css" in respuesta.text
+
+
+def test_archivos_estaticos(cliente):
+    assert cliente.get("/static/estilos.css").status_code == 200
+    assert cliente.get("/static/app.js").status_code == 200
+
+
+def test_pagina_de_caso_con_identificador_invalido(cliente):
+    assert cliente.get("/consulta/otro").status_code == 422
 
 
 def test_lista_de_casos(cliente):
-    usar(MotorFalso({"caso": [{"C": "caso1", "Nombre": "Caso 1", "Motivo": "Fiebre"}]}))
-    assert cliente.get("/api/casos").json() == {"casos": [{"id": "caso1", "nombre": "Caso 1"}]}
+    usar(MotorFalso({
+        "caso": [
+            {"C": "caso1", "Nombre": "Caso 1", "Motivo": "Fiebre"},
+            {"C": "caso2", "Nombre": "Caso 2", "Motivo": "Dolor"},
+        ],
+        "descubierto": [{"C": "caso1", "Id": "d1"}],
+    }))
+    assert cliente.get("/api/casos").json() == {"casos": [
+        {"id": "caso1", "nombre": "Caso 1", "motivo": "Fiebre", "estado": "en_investigacion"},
+        {"id": "caso2", "nombre": "Caso 2", "motivo": "Dolor", "estado": "sin_iniciar"},
+    ]}
 
 
 def test_detalle_del_caso(cliente):
