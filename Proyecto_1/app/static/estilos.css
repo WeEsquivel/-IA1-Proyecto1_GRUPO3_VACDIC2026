@@ -213,6 +213,22 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--azul); outline-
 .candidatas { margin-top: 14px; }
 .candidatas div { padding: 13px 0; border-top: 1px solid var(--linea); font-weight: 700; }
 
+.opciones { border: 0; margin: 18px 0 20px; padding: 0; }
+.opcion { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid var(--linea); font-weight: 700; cursor: pointer; }
+.opcion input { width: 18px; height: 18px; accent-color: var(--azul); }
+.veredicto { margin-top: 22px; padding: 16px 18px; border-radius: var(--control); background: var(--tinte); }
+.veredicto p { margin-top: 4px; color: var(--suave); }
+.veredicto.acierto { background: #e6f3ec; color: #0b5a2c; }
+.veredicto.acierto p { color: #0b5a2c; }
+.veredicto.diferencia { background: var(--alerta-fondo); color: var(--alerta); }
+.veredicto.diferencia p { color: var(--alerta); }
+#resultado { display: grid; gap: 24px; }
+.etiqueta.seguro { color: #0b5a2c; }
+.etiqueta.descartado, .etiqueta.alarma { color: var(--alerta); }
+.grupo-explicacion { margin-top: 22px; }
+.grupo-explicacion h4 { font-size: 16px; font-weight: 800; }
+.grupo-explicacion .item { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--linea); }
+
 /* Administración */
 .pestanas { display: inline-flex; gap: 4px; padding: 4px; background: #e2e9ee; border-radius: var(--control); margin-bottom: 24px; max-width: 100%; overflow-x: auto; }
 .pestanas button { border: 0; background: transparent; padding: 8px 16px; border-radius: 6px; color: var(--suave); font-weight: 700; white-space: nowrap; transition: background-color 0.16s, color 0.16s; }
@@ -243,7 +259,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--azul); outline-
   .portada-texto, .resumen { padding: 28px 22px; }
   .caja { padding: 22px; }
   .casos { grid-template-columns: 1fr; }
-  .registro .item { grid-template-columns: 1fr; gap: 6px; }
+  .registro .item, .grupo-explicacion .item { grid-template-columns: 1fr; gap: 6px; }
   .filtros { display: flex; overflow-x: auto; }
 }
 
