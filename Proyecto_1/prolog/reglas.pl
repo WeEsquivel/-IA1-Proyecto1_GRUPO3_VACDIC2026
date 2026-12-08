@@ -308,12 +308,7 @@ referir_medico(Caso, "No hay un medicamento seguro para este diagnóstico") :-
 % Predicados del contrato que todavía no se implementan.
 % Se declaran vacíos para que test_contrato.py los encuentre.
 % Al implementar cada uno, borrarlo de esta lista.
-<<<<<<< HEAD
 %   #17: explicacion/3
-=======
-%   #13: contradiccion/3  pendiente de aprobacion
-%   #17: explicacion/3    pendiente de implementacion
->>>>>>> 007a457 (feat(prolog): probabilidad, diagnóstico más probable y complicaciones del caso 1 (#14))
 %   pista/2: sin issue de Prolog asignado todavía
 :- dynamic explicacion/3, pista/2.
 
