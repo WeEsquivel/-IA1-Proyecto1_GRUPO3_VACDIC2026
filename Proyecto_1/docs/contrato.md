@@ -50,6 +50,8 @@ Cada caso tiene su archivo: `prolog/caso1.pl`, `prolog/caso2.pl` y `prolog/caso3
 | `asociada(Caso, Enf, Otra)` | Enfermedad asociada o complicación |
 | `medicamento(Id, Principio, Indicaciones, Contraindicaciones, Interacciones, Dosis)` | Catálogo. Los campos múltiples son listas |
 | `indicado(Enf, Med)` | Medicamento indicado para una enfermedad |
+| `alternativa_de(Descartado, Alterno)` | Otro principio activo que reemplaza al descartado. Si un descartado no tiene alternativa_de, alternativa/3 devuelve referir_medico. |
+| `requiere_medico(Med)` | Medicamento que el sistema solo recomienda con valoración médica. |
 
 ## 4. Predicados que consulta Python
 
@@ -58,7 +60,7 @@ Cada caso tiene su archivo: `prolog/caso1.pl`, `prolog/caso2.pl` y `prolog/caso3
 | `candidata(Caso, Enf)` | Enfermedades candidatas | `candidata(caso1, E)` da `dengue` |
 | `compatible(Caso, Enf, Evidencias)` | Enfermedad compatible y los hallazgos que la apoyan | `compatible(caso1, dengue, [e1,e2,e3])` |
 | `cumple_minimos(Caso, Enf)` | Éxito si cumple los criterios mínimos | `cumple_minimos(caso1, dengue)` |
-| `excluida(Caso, Enf, Motivo)` | Enfermedad descartada y por qué | `excluida(caso1, faringitis, "Sin exudado ni ganglios")` |
+| `excluida(Caso, Enf, Motivo)` | Enfermedad descartada y por qué | `excluida(caso1, faringitis_bacteriana, "Sin exudado ni ganglios")` |
 | `no_descartable(Caso, Enf)` | Diagnósticos que no se pueden descartar | `no_descartable(caso1, covid19)` |
 | `alarma(Caso, Id)` | Hallazgos de alarma presentes | `alarma(caso1, e8)` |
 | `referir_medico(Caso, Motivo)` | Éxito si hay que referir al paciente, con el motivo | `referir_medico(caso1, "Plaquetas bajas")` |
