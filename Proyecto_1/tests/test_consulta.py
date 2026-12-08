@@ -220,3 +220,79 @@ def test_examinar_con_parametros_invalidos(cliente, ruta):
     motor = usar(MotorFalso())
     assert cliente.post(ruta).status_code == 422
     assert motor.metas == []
+
+
+def motor_resultado():
+    return usar(MotorFalso({
+        "diagnostico_probable": [{"E": "dengue"}],
+        "enfermedad": [{"Nombre": "Dengue"}],
+        "probabilidad": [{"E": "dengue", "Nivel": "media"}],
+        "med_seguro": [{"M": "paracetamol"}],
+        "med_descartado": [{"M": "ibuprofeno", "Motivo": "Contraindicado en Dengue"}],
+        "alternativa": [{"D": "ibuprofeno", "A": "referir_medico"}],
+        "referir_medico": [{"Motivo": "Síntoma de alarma: Plaquetas bajas"}],
+        "medicamento": [{"Nombre": "Paracetamol"}],
+        "explicacion": [{"N": "exclusion", "T": "Ningún criterio de exclusión se cumple"}],
+    }))
+
+
+def test_resultado_junta_tratamiento_descartes_y_reglas(cliente):
+    motor_resultado()
+    datos = cliente.get("/api/casos/caso1/resultado").json()
+    assert datos["sistema"]["id"] == "dengue"
+    assert datos["sistema"]["nombre"] == "Dengue"
+    assert datos["sistema"]["reglas"] == [{"nombre": "exclusion", "texto": "Ningún criterio de exclusión se cumple"}]
+    assert datos["seguros"][0]["nombre"] == "Paracetamol"
+    assert datos["seguros"][0]["reglas"]
+    assert datos["descartados"][0]["alternativa"] == "referir_medico"
+    assert datos["descartados"][0]["motivo"] == "Contraindicado en Dengue"
+    assert datos["referir"] == ["Síntoma de alarma: Plaquetas bajas"]
+
+
+def test_resultado_pide_las_reglas_a_prolog(cliente):
+    motor = motor_resultado()
+    cliente.get("/api/casos/caso1/resultado")
+    assert any(m.startswith("explicacion(caso1, diagnostico(dengue)") for m in motor.metas)
+    assert any("medicamento_descartado(ibuprofeno)" in m for m in motor.metas)
+
+
+def test_resultado_sin_informacion_devuelve_vacio(cliente):
+    usar(MotorFalso())
+    datos = cliente.get("/api/casos/caso1/resultado").json()
+    assert datos["sistema"] is None
+    assert datos["seguros"] == [] and datos["descartados"] == [] and datos["referir"] == []
+
+
+def test_diagnosticar_compara_con_prolog(cliente):
+    motor = usar(MotorFalso({
+        "candidata": [{}],
+        "diagnostico_probable": lambda meta: [{"E": "dengue"}] if "dengue" in meta.split(",")[1] or "E)" in meta else [],
+        "enfermedad": [{"Nombre": "Dengue"}],
+    }))
+    acierto = cliente.post("/api/casos/caso1/diagnosticar", json={"enfermedad": "dengue"}).json()
+    assert acierto["coincide"] is True
+    assert acierto["sistema"]["id"] == "dengue"
+    assert "candidata(caso1, dengue)" in motor.metas
+
+
+def test_diagnosticar_distinto_no_coincide(cliente):
+    usar(MotorFalso({
+        "candidata": [{}],
+        "diagnostico_probable": lambda meta: [{"E": "dengue"}] if "E)" in meta else [],
+        "enfermedad": [{"Nombre": "X"}],
+    }))
+    datos = cliente.post("/api/casos/caso1/diagnosticar", json={"enfermedad": "influenza"}).json()
+    assert datos["coincide"] is False
+    assert datos["sistema"]["id"] == "dengue"
+
+
+def test_diagnosticar_rechaza_no_candidata_y_ids_raros(cliente):
+    usar(MotorFalso())
+    assert cliente.post("/api/casos/caso1/diagnosticar", json={"enfermedad": "gripe"}).status_code == 422
+    assert cliente.post("/api/casos/caso1/diagnosticar", json={"enfermedad": "a); halt"}).status_code == 422
+    assert cliente.post("/api/casos/caso1/diagnosticar", json={}).status_code == 422
+
+
+def test_resultado_con_prolog_caido_da_503(cliente):
+    usar(MotorFalso(error=ErrorMotor("fallo")))
+    assert cliente.get("/api/casos/caso1/resultado").status_code == 503

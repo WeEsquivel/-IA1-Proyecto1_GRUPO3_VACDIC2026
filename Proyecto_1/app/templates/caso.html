@@ -49,6 +49,35 @@
         <h3 class="caja-titulo">Enfermedades candidatas</h3>
         <div class="candidatas" id="candidatas"></div>
       </section>
+
+      <section class="caja" id="caja-diagnostico">
+        <h3 class="caja-titulo">Diagnóstico final</h3>
+        <p class="caja-texto">Elige la enfermedad que crees que tiene el paciente. El sistema la compara con su propio diagnóstico.</p>
+        <form id="form-diagnostico">
+          <fieldset class="opciones" id="opciones"></fieldset>
+          <button type="submit" class="boton" id="btn-diagnosticar">Emitir diagnóstico</button>
+        </form>
+        <div id="veredicto" class="veredicto" hidden></div>
+      </section>
+
+      <div id="resultado" hidden>
+        <section class="caja">
+          <h3 class="caja-titulo">Tratamiento recomendado</h3>
+          <div class="registro" id="tratamiento"></div>
+        </section>
+
+        <section class="caja">
+          <h3 class="caja-titulo">Medicamentos descartados</h3>
+          <p class="caja-texto">Medicamentos que no son seguros para este paciente y el motivo.</p>
+          <div class="registro" id="descartados"></div>
+        </section>
+
+        <section class="caja">
+          <h3 class="caja-titulo">Explicación lógica</h3>
+          <p class="caja-texto">Reglas que activó el sistema para llegar a cada conclusión.</p>
+          <div id="explicacion"></div>
+        </section>
+      </div>
     </div>
   </div>
 </div>
@@ -141,6 +170,121 @@
     if (!linea.children.length) linea.appendChild(crear("p", "Los hallazgos con fecha aparecerán aquí.", "vacio"));
   }
 
+  let candidatasCaso = [];
+
+  function pintarOpciones() {
+    const opciones = document.getElementById("opciones");
+    opciones.replaceChildren();
+    candidatasCaso.forEach(function (c) {
+      const etiqueta = crear("label", undefined, "opcion");
+      const radio = crear("input");
+      radio.type = "radio";
+      radio.name = "enfermedad";
+      radio.value = c.id;
+      radio.required = true;
+      etiqueta.append(radio, crear("span", c.nombre));
+      opciones.appendChild(etiqueta);
+    });
+  }
+
+  const REGLAS = {
+    alarma_clinica: "Alarma clínica",
+    compatibilidad_antecedentes: "Compatibilidad por antecedentes",
+    compatibilidad_evolucion: "Compatibilidad por evolución",
+    compatibilidad_sintomas: "Compatibilidad por síntomas",
+    contradiccion_antecedente: "Contradicción con antecedente",
+    contradiccion_declaraciones: "Contradicción entre declaraciones",
+    contradiccion_evidencia: "Contradicción con evidencia",
+    criterio_exclusion: "Criterio de exclusión",
+    criterios_minimos: "Criterios mínimos",
+    descarte_farmacologico: "Descarte farmacológico",
+    diagnostico_mas_probable: "Diagnóstico más probable",
+    exclusion: "Exclusión",
+    indicacion_terapeutica: "Indicación terapéutica",
+    probabilidad_baja: "Probabilidad baja",
+    referir_medico: "Referir al médico",
+    sin_compatibilidad: "Sin compatibilidad",
+    sin_contraindicaciones: "Sin contraindicaciones",
+    unificacion_tema: "Unificación de tema",
+  };
+
+  function nombreRegla(nombre) {
+    if (REGLAS[nombre]) return REGLAS[nombre];
+    const t = nombre.replace(/_/g, " ");
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
+  function grupoExplicacion(titulo, reglas) {
+    const grupo = crear("div", undefined, "grupo-explicacion");
+    grupo.appendChild(crear("h4", titulo));
+    reglas.forEach(function (r) { grupo.appendChild(entrada("regla", nombreRegla(r.nombre), r.texto)); });
+    return grupo;
+  }
+
+  function pintarResultado(r) {
+    const tratamiento = document.getElementById("tratamiento");
+    tratamiento.replaceChildren();
+    r.seguros.forEach(function (m) {
+      const razon = m.reglas.length ? m.reglas[m.reglas.length - 1].texto : "";
+      tratamiento.appendChild(entrada("seguro", m.nombre, razon));
+    });
+    r.referir.forEach(function (motivo) {
+      tratamiento.appendChild(entrada("alarma", "Referir al médico", motivo));
+    });
+    if (!tratamiento.children.length) tratamiento.appendChild(crear("p", "El sistema no recomienda ningún medicamento con la información actual.", "vacio"));
+
+    const descartados = document.getElementById("descartados");
+    descartados.replaceChildren();
+    r.descartados.forEach(function (m) {
+      const alterno = m.alternativa && m.alternativa !== "referir_medico" ? " Alternativa: " + m.alternativa.replace(/_/g, " ") + "." : " Sin alternativa segura, se recomienda valoración médica.";
+      descartados.appendChild(entrada("descartado", m.nombre, m.motivo + "." + alterno));
+    });
+    if (!descartados.children.length) descartados.appendChild(crear("p", "Ningún medicamento descartado.", "vacio"));
+
+    const explicacion = document.getElementById("explicacion");
+    explicacion.replaceChildren();
+    if (r.sistema) explicacion.appendChild(grupoExplicacion("Diagnóstico: " + r.sistema.nombre, r.sistema.reglas));
+    r.seguros.forEach(function (m) { explicacion.appendChild(grupoExplicacion("Recomendado: " + m.nombre, m.reglas)); });
+    r.descartados.forEach(function (m) { explicacion.appendChild(grupoExplicacion("Descartado: " + m.nombre, m.reglas)); });
+    document.getElementById("resultado").hidden = false;
+  }
+
+  function pintarVeredicto(v) {
+    const caja = document.getElementById("veredicto");
+    caja.replaceChildren();
+    caja.className = "veredicto " + (v.coincide ? "acierto" : "diferencia");
+    caja.appendChild(crear("strong", v.coincide ? "Tu diagnóstico coincide con el del sistema." : "Tu diagnóstico no coincide con el del sistema."));
+    caja.appendChild(crear("p", "Tu diagnóstico: " + v.elegido.nombre + ". Diagnóstico del sistema: " + (v.sistema ? v.sistema.nombre : "sin información suficiente todavía") + "."));
+    caja.hidden = false;
+  }
+
+  async function diagnosticar(evento) {
+    evento.preventDefault();
+    mostrarError("");
+    const marcada = document.querySelector("input[name=enfermedad]:checked");
+    if (!marcada) return;
+    const boton = document.getElementById("btn-diagnosticar");
+    boton.disabled = true;
+    try {
+      const veredicto = await pedir(base + "/diagnosticar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enfermedad: marcada.value }),
+      });
+      const resultado = await pedir(base + "/resultado");
+      pintarVeredicto(veredicto);
+      pintarResultado(resultado);
+    } catch (error) {
+      mostrarError(error.message);
+    }
+    boton.disabled = false;
+  }
+
+  function ocultarResultado() {
+    document.getElementById("veredicto").hidden = true;
+    document.getElementById("resultado").hidden = true;
+  }
+
   async function actualizar() {
     const [interrogatorio, examen, linea] = await Promise.all([
       pedir(base + "/interrogatorio"), pedir(base + "/examen"), pedir(base + "/linea-temporal"),
@@ -173,6 +317,8 @@
       const candidatas = document.getElementById("candidatas");
       candidatas.replaceChildren();
       datos.candidatas.forEach(function (c) { candidatas.appendChild(crear("div", c.nombre)); });
+      candidatasCaso = datos.candidatas;
+      pintarOpciones();
       if (!datos.candidatas.length) candidatas.appendChild(crear("p", "Sin enfermedades candidatas.", "vacio"));
       await actualizar();
     } catch (error) {
@@ -191,8 +337,10 @@
     });
   });
   document.getElementById("btn-reiniciar").addEventListener("click", function () {
+    ocultarResultado();
     accion(function () { return pedir(base + "/reiniciar", { method: "POST" }); });
   });
+  document.getElementById("form-diagnostico").addEventListener("submit", diagnosticar);
   iniciar();
 </script>
 {% endblock %}
