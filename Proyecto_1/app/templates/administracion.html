@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}Administración{% endblock %}
+{% block encabezado %}Administración{% endblock %}
+{% block principal %}
+<div class="pagina">
+  <div class="encabezado-pagina">
+    <h2>Administración</h2>
+    <p class="intro">Gestiona los casos clínicos, los medicamentos y la base de conocimiento.</p>
+  </div>
+
+  <div class="pestanas" role="tablist" aria-label="Secciones de administración">
+    <button type="button" role="tab" class="activo" aria-selected="true" aria-controls="vista-casos">Casos clínicos</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="vista-medicamentos">Medicamentos</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="vista-conocimiento">Base de conocimiento</button>
+  </div>
+
+  <section class="caja" id="vista-casos" role="tabpanel">
+    <h3 class="caja-titulo">Casos clínicos</h3>
+    <p class="caja-texto">Paciente, enfermedades, evidencias, antecedentes y declaraciones de cada caso.</p>
+    <p class="vacio-caja">Todavía no hay casos registrados.</p>
+  </section>
+  <section class="caja" id="vista-medicamentos" role="tabpanel" hidden>
+    <h3 class="caja-titulo">Medicamentos</h3>
+    <p class="caja-texto">Principio activo, indicaciones, contraindicaciones, interacciones y dosis de referencia.</p>
+    <p class="vacio-caja">Todavía no hay medicamentos registrados.</p>
+  </section>
+  <section class="caja" id="vista-conocimiento" role="tabpanel" hidden>
+    <h3 class="caja-titulo">Base de conocimiento</h3>
+    <p class="caja-texto">Hechos y reglas cargados en el sistema.</p>
+    <p class="vacio-caja">Todavía no hay datos cargados.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const pestanas = document.querySelectorAll(".pestanas [role=tab]");
+  pestanas.forEach(function (pestana) {
+    pestana.addEventListener("click", function () {
+      pestanas.forEach(function (otra) {
+        const activa = otra === pestana;
+        otra.classList.toggle("activo", activa);
+        otra.setAttribute("aria-selected", String(activa));
+        document.getElementById(otra.getAttribute("aria-controls")).hidden = !activa;
+      });
+    });
+  });
+</script>
+{% endblock %}

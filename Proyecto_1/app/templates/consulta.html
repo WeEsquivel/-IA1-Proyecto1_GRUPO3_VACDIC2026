@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Casos clínicos{% endblock %}
+{% block encabezado %}Casos clínicos{% endblock %}
+{% block principal %}
+<div class="pagina">
+  <div class="encabezado-pagina">
+    <h2>Selecciona un caso</h2>
+    <p class="intro">Elige el caso que vas a investigar. La información del paciente se descubre poco a poco durante la consulta.</p>
+  </div>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por estado">
+    <button type="button" class="activo" data-filtro="todos">Todos</button>
+    <button type="button" data-filtro="en_investigacion">En investigación</button>
+    <button type="button" data-filtro="sin_iniciar">Sin iniciar</button>
+  </div>
+  <div class="casos" id="casos"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const destino = document.getElementById("casos");
+  pintarCasos(destino, "todos");
+  document.querySelectorAll("#filtros button").forEach(function (boton) {
+    boton.addEventListener("click", function () {
+      document.querySelectorAll("#filtros button").forEach(function (otro) {
+        otro.classList.toggle("activo", otro === boton);
+      });
+      pintarCasos(destino, boton.dataset.filtro);
+    });
+  });
+</script>
+{% endblock %}
