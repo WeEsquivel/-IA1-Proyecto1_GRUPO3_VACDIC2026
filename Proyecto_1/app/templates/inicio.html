@@ -1,10 +1,49 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Logic Detective: Diagnóstico y Farmacia</title>
-</head>
-<body>
-</body>
-</html>
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block encabezado %}Inicio{% endblock %}
+{% block principal %}
+<div class="pagina">
+  <section class="caja portada">
+    <div class="portada-texto">
+      <h2 class="titular">Logic Detective: Diagnóstico y Farmacia</h2>
+      <p class="intro">Analiza síntomas, signos, pruebas, antecedentes y declaraciones mediante reglas lógicas para llegar a un diagnóstico probable y revisar qué medicamentos son seguros para el paciente.</p>
+      <div class="botones">
+        <a class="boton" href="/consulta" id="continuar">Ver casos clínicos</a>
+        <a class="boton claro" href="/administracion">Administración</a>
+      </div>
+    </div>
+    <div class="resumen">
+      <p class="resumen-etiqueta" id="resumen-etiqueta">Casos clínicos</p>
+      <p class="nombre" id="resumen-nombre">Elige un caso para comenzar</p>
+      <p class="motivo" id="resumen-motivo">La información del paciente se descubre poco a poco durante la consulta.</p>
+      <dl class="cifras">
+        <div><dt>Casos disponibles</dt><dd id="resumen-total">0</dd></div>
+        <div><dt>En investigación</dt><dd id="resumen-activos">0</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="cabecera-seccion">
+    <h2>Casos clínicos disponibles</h2>
+    <a class="enlace" href="/consulta">Ver todos</a>
+  </div>
+  <div class="casos" id="casos"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  pintarCasos(document.getElementById("casos"), "todos", 3);
+  obtenerCasos().then(function (datos) {
+    const activos = datos.casos.filter(function (c) { return c.estado === "en_investigacion"; });
+    texto(document.getElementById("resumen-total"), String(datos.casos.length));
+    texto(document.getElementById("resumen-activos"), String(activos.length));
+    if (!activos.length) return;
+    texto(document.getElementById("resumen-etiqueta"), "Caso en curso");
+    texto(document.getElementById("resumen-nombre"), activos[0].nombre);
+    texto(document.getElementById("resumen-motivo"), activos[0].motivo || "");
+    const continuar = document.getElementById("continuar");
+    continuar.href = "/consulta/" + activos[0].id;
+    texto(continuar, "Continuar caso");
+  }).catch(function () {});
+</script>
+{% endblock %}
