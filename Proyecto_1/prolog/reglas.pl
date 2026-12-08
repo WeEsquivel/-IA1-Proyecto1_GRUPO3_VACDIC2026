@@ -163,7 +163,7 @@ complicacion(Caso, Enf, Otra) :-
 %   alergia(Sustancia), embarazo, edad_menor(Anios), cronica(Enfermedad),
 %   diagnostico(Enfermedad)
 % En interacciones va la lista de medicamentos que el paciente no debe tomar a la vez.
-:- multifile medicamento/6, indicado/2.
+:- multifile medicamento/6, indicado/2, alternativa_de/2, requiere_medico/1.
 
 % Medicamentos que se consideran para el diagnóstico más probable.
 med_candidato(Caso, Med) :-
@@ -187,6 +187,9 @@ razon_descarte(Caso, Med, Razon) :-
     memberchk(Otro, Actuales),
     legible(Otro, Texto),
     format(string(Razon), "Interacción con ~w", [Texto]).
+
+razon_descarte(_, Med, "Requiere valoración médica") :-
+    requiere_medico(Med).
 
 razon_contra(Caso, alergia(Sustancia), Razon) :-
     paciente(Caso, _, _, _, _, Alergias, _, _),
@@ -223,8 +226,8 @@ med_descartado(Caso, Med, Motivo) :-
     atomic_list_concat(Razones, '; ', Atomo),
     atom_string(Atomo, Motivo).
 
-% Alternativa para un medicamento descartado: otro medicamento seguro con el
-% mismo uso (indicaciones en común). Si no hay, la alternativa es referir_medico.
+% Alternativa para un medicamento descartado (alternativa_de/2 del catálogo):
+% otro principio activo que sea seguro para el paciente. Si no hay, referir_medico.
 alternativa(Caso, Descartado, Alterno) :-
     med_descartado(Caso, Descartado, _),
     (   alterno(Caso, Descartado, Alterno0)
@@ -233,11 +236,8 @@ alternativa(Caso, Descartado, Alterno) :-
     ).
 
 alterno(Caso, Descartado, Alterno) :-
-    medicamento(Descartado, _, Usos, _, _, _),
-    med_seguro(Caso, Alterno),
-    Alterno \== Descartado,
-    medicamento(Alterno, _, UsosAlterno, _, _, _),
-    once(( member(Uso, Usos), memberchk(Uso, UsosAlterno) )).
+    alternativa_de(Descartado, Alterno),
+    med_seguro(Caso, Alterno).
 
 % Texto de un hallazgo (evidencia, antecedente o declaración).
 texto_hallazgo(Caso, Id, Texto) :- evidencia(Caso, Id, _, _, _, Texto).
@@ -309,7 +309,6 @@ referir_medico(Caso, "No hay un medicamento seguro para este diagnóstico") :-
 % Se declaran vacíos para que test_contrato.py los encuentre.
 % Al implementar cada uno, borrarlo de esta lista.
 %   #17: explicacion/3
-%   pista/2: sin issue de Prolog asignado todavía
 :- dynamic explicacion/3, pista/2.
 
 % Detección de contradicciones (#13): ver contradicciones.pl
