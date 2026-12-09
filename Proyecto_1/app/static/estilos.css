@@ -222,7 +222,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--azul); outline-
 .veredicto.acierto p { color: #0b5a2c; }
 .veredicto.diferencia { background: var(--alerta-fondo); color: var(--alerta); }
 .veredicto.diferencia p { color: var(--alerta); }
-#resultado { display: grid; gap: 24px; }
+.informe-parte { margin-top: 30px; font-size: 16px; font-weight: 800; }
+.informe .registro { margin-top: 10px; }
+.informe .grupo-explicacion { margin-top: 18px; }
 .etiqueta.seguro { color: #0b5a2c; }
 .etiqueta.descartado, .etiqueta.alarma { color: var(--alerta); }
 .grupo-explicacion { margin-top: 22px; }

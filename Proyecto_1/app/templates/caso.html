@@ -66,24 +66,21 @@
         <div id="veredicto" class="veredicto" hidden></div>
       </section>
 
-      <div id="resultado" hidden>
-        <section class="caja">
-          <h3 class="caja-titulo">Tratamiento recomendado</h3>
-          <div class="registro" id="tratamiento"></div>
-        </section>
+      <section class="caja informe" id="resultado" hidden>
+        <h3 class="caja-titulo">Informe final del caso</h3>
+        <p class="caja-texto">Resumen de la consulta con el diagnóstico, el tratamiento y las reglas que lo justifican.</p>
+        <dl class="datos" id="informe-resumen"></dl>
 
-        <section class="caja">
-          <h3 class="caja-titulo">Medicamentos descartados</h3>
-          <p class="caja-texto">Medicamentos que no son seguros para este paciente y el motivo.</p>
-          <div class="registro" id="descartados"></div>
-        </section>
+        <h4 class="informe-parte">Tratamiento recomendado</h4>
+        <div class="registro" id="tratamiento"></div>
 
-        <section class="caja">
-          <h3 class="caja-titulo">Explicación lógica</h3>
-          <p class="caja-texto">Reglas que activó el sistema para llegar a cada conclusión.</p>
-          <div id="explicacion"></div>
-        </section>
-      </div>
+        <h4 class="informe-parte">Medicamentos descartados</h4>
+        <div class="registro" id="descartados"></div>
+
+        <h4 class="informe-parte">Reglas que justifican las conclusiones</h4>
+        <div id="explicacion"></div>
+
+      </section>
     </div>
   </div>
 </div>
@@ -264,10 +261,34 @@
     if (r.sistema) explicacion.appendChild(grupoExplicacion("Diagnóstico: " + r.sistema.nombre, r.sistema.reglas));
     r.seguros.forEach(function (m) { explicacion.appendChild(grupoExplicacion("Recomendado: " + m.nombre, m.reglas)); });
     r.descartados.forEach(function (m) { explicacion.appendChild(grupoExplicacion("Descartado: " + m.nombre, m.reglas)); });
+    pintarResumen();
     document.getElementById("resultado").hidden = false;
   }
 
+  let pacienteCaso = null;
+  let ultimoVeredicto = null;
+
+  function pintarResumen() {
+    const dl = document.getElementById("informe-resumen");
+    dl.replaceChildren();
+    if (!ultimoVeredicto) return;
+    const v = ultimoVeredicto;
+    [
+      ["Caso", document.getElementById("nombre-caso").textContent],
+      ["Paciente", pacienteCaso ? pacienteCaso.nombre + ", " + pacienteCaso.edad + " años" : ""],
+      ["Diagnóstico del usuario", v.elegido.nombre],
+      ["Diagnóstico del sistema", v.sistema ? v.sistema.nombre : "Sin información suficiente"],
+      ["Resultado", v.coincide ? "Los dos diagnósticos coinciden." : "Los diagnósticos no coinciden."],
+    ].forEach(function (fila) {
+      const grupo = crear("div");
+      grupo.appendChild(crear("dt", fila[0]));
+      grupo.appendChild(crear("dd", fila[1]));
+      dl.appendChild(grupo);
+    });
+  }
+
   function pintarVeredicto(v) {
+    ultimoVeredicto = v;
     const caja = document.getElementById("veredicto");
     caja.replaceChildren();
     caja.className = "veredicto " + (v.coincide ? "acierto" : "diferencia");
@@ -303,6 +324,7 @@
   function ocultarResultado() {
     document.getElementById("veredicto").hidden = true;
     document.getElementById("resultado").hidden = true;
+    ultimoVeredicto = null;
   }
 
   async function actualizar() {
@@ -334,6 +356,7 @@
       const datos = await pedir(base);
       texto(document.getElementById("nombre-caso"), datos.nombre);
       texto(document.getElementById("motivo"), datos.motivo);
+      pacienteCaso = datos.paciente;
       pintarPaciente(datos.paciente);
       const candidatas = document.getElementById("candidatas");
       candidatas.replaceChildren();
