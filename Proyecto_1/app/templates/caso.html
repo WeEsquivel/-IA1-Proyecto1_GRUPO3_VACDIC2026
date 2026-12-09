@@ -46,6 +46,12 @@
       </section>
 
       <section class="caja">
+        <h3 class="caja-titulo">Bitácora</h3>
+        <p class="caja-texto">Registro de lo que has hecho en esta consulta, con la hora de cada acción.</p>
+        <div class="registro" id="bitacora"></div>
+      </section>
+
+      <section class="caja">
         <h3 class="caja-titulo">Enfermedades candidatas</h3>
         <div class="candidatas" id="candidatas"></div>
       </section>
@@ -170,6 +176,18 @@
     if (!linea.children.length) linea.appendChild(crear("p", "Los hallazgos con fecha aparecerán aquí.", "vacio"));
   }
 
+  const CLASES_BITACORA = { familiar: "familiar", antecedente: "antecedente", prueba: "prueba" };
+
+  function pintarBitacora(datos) {
+    const registro = document.getElementById("bitacora");
+    registro.replaceChildren();
+    datos.entradas.forEach(function (e) {
+      const hora = new Date(e.momento).toLocaleTimeString("es", { hour12: false });
+      registro.appendChild(entrada(CLASES_BITACORA[e.categoria] || "", hora, e.descripcion));
+    });
+    if (!registro.children.length) registro.appendChild(crear("p", "Tus acciones aparecerán aquí.", "vacio"));
+  }
+
   let candidatasCaso = [];
 
   function pintarOpciones() {
@@ -272,8 +290,10 @@
         body: JSON.stringify({ enfermedad: marcada.value }),
       });
       const resultado = await pedir(base + "/resultado");
+      const bitacora = await pedir(base + "/bitacora");
       pintarVeredicto(veredicto);
       pintarResultado(resultado);
+      pintarBitacora(bitacora);
     } catch (error) {
       mostrarError(error.message);
     }
@@ -286,12 +306,13 @@
   }
 
   async function actualizar() {
-    const [interrogatorio, examen, linea] = await Promise.all([
-      pedir(base + "/interrogatorio"), pedir(base + "/examen"), pedir(base + "/linea-temporal"),
+    const [interrogatorio, examen, linea, bitacora] = await Promise.all([
+      pedir(base + "/interrogatorio"), pedir(base + "/examen"), pedir(base + "/linea-temporal"), pedir(base + "/bitacora"),
     ]);
     pintarInterrogatorio(interrogatorio);
     pintarExamen(examen);
     pintarLinea(linea);
+    pintarBitacora(bitacora);
   }
 
   async function accion(peticion) {
