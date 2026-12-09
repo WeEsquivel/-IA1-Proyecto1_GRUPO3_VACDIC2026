@@ -96,3 +96,30 @@ def escribir_y_recargar(motor: Motor, ruta, texto: str) -> None:
             except ErrorMotor:
                 pass
             raise ErrorEscritura("No se pudo recargar la base; se restauró el archivo anterior") from error
+
+
+def crear_y_cargar(motor: Motor, ruta, texto: str) -> None:
+    # Crea un archivo nuevo y lo carga. Si algo falla, no deja nada escrito.
+    ruta = Path(ruta)
+    temporal = ruta.with_name(ruta.name + ".tmp")
+    with CERROJO_ARCHIVOS:
+        if ruta.exists():
+            raise ErrorEscritura("El archivo ya existe")
+        try:
+            _guardar(temporal, texto)
+            try:
+                _comprobar_sintaxis(motor, temporal)
+            except ErrorMotor as error:
+                raise ErrorEscritura("El archivo resultante no es Prolog válido; no se guardó nada") from error
+            os.replace(temporal, ruta)
+        finally:
+            temporal.unlink(missing_ok=True)
+        try:
+            motor.consultar(f"consult({ruta_prolog(ruta)})")
+        except ErrorMotor as error:
+            try:
+                motor.consultar(f"unload_file({ruta_prolog(ruta)})")
+            except ErrorMotor:
+                pass
+            ruta.unlink(missing_ok=True)
+            raise ErrorEscritura("No se pudo cargar el caso nuevo; no se guardó nada") from error

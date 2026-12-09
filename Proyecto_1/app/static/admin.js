@@ -22,17 +22,34 @@
     return nodo;
   }
 
+  const PARTES = {
+    nombre: "Nombre", motivo: "Motivo", edad: "Edad", peso_kg: "Peso", embarazo: "Embarazo",
+    alergias: "Alergias", cronicas: "Enfermedades crónicas", medicamentos_actuales: "Medicamentos actuales",
+    tipo: "Tipo", tema: "Tema", valor: "Valor", texto: "Texto", dia: "Día", quien: "Quién",
+    paciente: "Paciente", enfermedades: "Enfermedades", evidencias: "Evidencias",
+    antecedentes: "Antecedentes", declaraciones: "Declaraciones",
+  };
+
   function mensajeDeError(datos) {
     const detalle = datos && datos.detail;
     if (typeof detalle === "string") return detalle;
     if (Array.isArray(detalle)) {
       const campos = [];
       detalle.forEach(function (d) {
-        const clave = (d.loc || []).find(function (parte) { return CAMPOS[parte]; });
-        const nombre = clave ? CAMPOS[clave] : "algún campo";
+        const loc = (d.loc || []).filter(function (parte) { return parte !== "body"; });
+        let nombre;
+        if (d.type === "value_error" && !loc.length) {
+          nombre = String(d.msg).replace(/^Value error, /, "");
+        } else {
+          const texto = loc.map(function (parte) {
+            return typeof parte === "number" ? "fila " + (parte + 1) : (CAMPOS[parte] || PARTES[parte] || parte);
+          });
+          nombre = texto.length ? texto.join(" · ") : "algún campo";
+        }
         if (campos.indexOf(nombre) < 0) campos.push(nombre);
       });
-      return "Revisa estos campos: " + campos.join(", ") + ".";
+      const soloMensajes = detalle.every(function (d) { return d.type === "value_error" && !(d.loc || []).filter(function (p) { return p !== "body"; }).length; });
+      return soloMensajes ? campos.join(". ") + "." : "Revisa estos campos: " + campos.join(", ") + ".";
     }
     return "No se pudo completar la solicitud.";
   }
@@ -343,6 +360,9 @@
 
     cargar();
   }
+
+  // Lo usa admin_casos.js para no repetir estos ayudantes.
+  window.Admin = { API: API, el: el, llamar: llamar, aAtomo: aAtomo, prepararSeccion: prepararSeccion };
 
   iniciarMedicamentos();
   iniciarConocimiento();
