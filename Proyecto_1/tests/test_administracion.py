@@ -71,7 +71,7 @@ def carpeta(tmp_path_factory):
     yield ruta
     # Prolog es uno solo por proceso: sin esto, los hechos de prueba se quedan
     # cargados y se suman a los de prolog/caso1.pl en las pruebas siguientes.
-    for archivo in ("caso1.pl", "medicamentos.pl"):
+    for archivo in ("caso1.pl", "caso2.pl", "medicamentos.pl"):
         list(Prolog().query(f"unload_file({ruta_prolog(ruta / archivo)})"))
 
 
