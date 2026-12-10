@@ -56,6 +56,21 @@
         <div class="candidatas" id="candidatas"></div>
       </section>
 
+      <section class="caja" id="caja-analisis">
+        <h3 class="caja-titulo">Análisis del caso</h3>
+        <p class="caja-texto">Pregunta al sistema qué se desprende de lo que llevas descubierto. El resultado es de la última consulta: vuelve a preguntar si descubres algo nuevo.</p>
+        <div class="acciones">
+          <button type="button" class="boton" id="btn-criterios">Analizar criterios</button>
+          <button type="button" class="boton claro" id="btn-contradicciones">Detectar contradicciones</button>
+          <button type="button" class="boton claro" id="btn-probabilidad">Consultar probabilidad</button>
+          <button type="button" class="boton claro" id="btn-pista">Pedir una pista</button>
+        </div>
+        <div id="res-criterios" hidden></div>
+        <div id="res-contradicciones" hidden></div>
+        <div id="res-probabilidad" hidden></div>
+        <div id="res-pista" hidden></div>
+      </section>
+
       <section class="caja" id="caja-diagnostico">
         <h3 class="caja-titulo">Diagnóstico final</h3>
         <p class="caja-texto">Elige la enfermedad que crees que tiene el paciente. El sistema la compara con su propio diagnóstico.</p>
@@ -297,6 +312,111 @@
     caja.hidden = false;
   }
 
+  const RESULTADOS = ["criterios", "contradicciones", "probabilidad", "pista"];
+  const CLASE_NIVEL = { alta: "seguro", media: "", baja: "descartado" };
+
+  function grupo(titulo, filas, vacio) {
+    const g = crear("div", undefined, "grupo-explicacion");
+    g.appendChild(crear("h4", titulo));
+    filas.forEach(function (f) { g.appendChild(entrada(f[0], f[1], f[2])); });
+    if (!filas.length) g.appendChild(crear("p", vacio, "vacio"));
+    return g;
+  }
+
+  function mostrarResultado(tipo, grupos) {
+    const destino = document.getElementById("res-" + tipo);
+    destino.replaceChildren.apply(destino, grupos);
+    destino.hidden = false;
+  }
+
+  function ocultarAnalisis() {
+    RESULTADOS.forEach(function (tipo) {
+      const destino = document.getElementById("res-" + tipo);
+      destino.replaceChildren();
+      destino.hidden = true;
+    });
+  }
+
+  function pintarCriterios(datos) {
+    if (!datos.enfermedades.length) {
+      mostrarResultado("criterios", [grupo("Criterios por enfermedad", [], "Sin enfermedades candidatas.")]);
+      return;
+    }
+    mostrarResultado("criterios", datos.enfermedades.map(function (e) {
+      const exclusion = e.excluida
+        ? ["descartado", "Exclusión", "Descartada: " + e.excluida]
+        : ["", "Exclusión", e.no_descartable ? "No se puede descartar todavía." : "Sin criterios de exclusión cumplidos todavía."];
+      return grupo("Criterios de " + e.nombre, [
+        ["", "Compatibilidad", e.compatible ? "Compatible con lo que has descubierto." : "Todavía no es compatible con lo descubierto."],
+        ["", "Criterios mínimos", e.cumple_minimos ? "Cumple los criterios mínimos." : "Todavía no cumple los criterios mínimos."],
+        exclusion,
+        ["", "Hallazgos que la apoyan", e.apoyos.length ? e.apoyos.map(function (a) { return a.texto; }).join(" · ") : "Ninguno todavía."],
+      ]);
+    }));
+  }
+
+  function quienDijo(parte) {
+    if (parte.clase === "declaracion") return parte.quien === "familiar" ? "Un familiar dijo" : "El paciente dijo";
+    if (parte.clase === "antecedente") return "El antecedente registra";
+    return "La evidencia clínica registra";
+  }
+
+  function dicho(parte) {
+    return quienDijo(parte) + ": «" + parte.texto + "»";
+  }
+
+  function contraste(parte) {
+    const t = dicho(parte);
+    return "pero " + t.charAt(0).toLowerCase() + t.slice(1);
+  }
+
+  function pintarContradicciones(datos) {
+    const filas = datos.contradicciones.map(function (c, i) {
+      return ["alarma", "Contradicción " + (i + 1), dicho(c.a) + ", " + contraste(c.b) + "."];
+    });
+    mostrarResultado("contradicciones", [grupo(
+      "Contradicciones detectadas (" + filas.length + ")", filas,
+      "Con lo que llevas descubierto no hay contradicciones. Sigue interrogando y examinando."
+    )]);
+  }
+
+  function pintarProbabilidad(datos) {
+    const filas = datos.probabilidades.map(function (p) {
+      return [CLASE_NIVEL[p.nivel] || "", p.nombre, "Probabilidad " + p.nivel + "."];
+    });
+    mostrarResultado("probabilidad", [grupo(
+      "Probabilidad por enfermedad", filas,
+      "Todavía no hay información suficiente. Interroga o examina primero."
+    )]);
+  }
+
+  function pintarPista(datos) {
+    mostrarResultado("pista", [grupo(
+      "Pista del sistema", datos.pista ? [["", "Pista", datos.pista]] : [],
+      "El sistema no tiene ninguna pista por ahora."
+    )]);
+  }
+
+  const PINTORES = {
+    criterios: pintarCriterios,
+    contradicciones: pintarContradicciones,
+    probabilidad: pintarProbabilidad,
+    pista: pintarPista,
+  };
+
+  async function analizar(tipo, boton) {
+    mostrarError("");
+    boton.disabled = true;
+    try {
+      const datos = await pedir(base + "/analisis/" + tipo);
+      PINTORES[tipo](datos);
+      pintarBitacora(await pedir(base + "/bitacora"));
+    } catch (error) {
+      mostrarError(error.message);
+    }
+    boton.disabled = false;
+  }
+
   async function diagnosticar(evento) {
     evento.preventDefault();
     mostrarError("");
@@ -380,8 +500,13 @@
       accion(function () { return pedir(base + "/examinar/" + tipo, { method: "POST" }); });
     });
   });
+  RESULTADOS.forEach(function (tipo) {
+    const boton = document.getElementById("btn-" + tipo);
+    boton.addEventListener("click", function () { analizar(tipo, boton); });
+  });
   document.getElementById("btn-reiniciar").addEventListener("click", function () {
     ocultarResultado();
+    ocultarAnalisis();
     accion(function () { return pedir(base + "/reiniciar", { method: "POST" }); });
   });
   document.getElementById("form-diagnostico").addEventListener("submit", diagnosticar);
