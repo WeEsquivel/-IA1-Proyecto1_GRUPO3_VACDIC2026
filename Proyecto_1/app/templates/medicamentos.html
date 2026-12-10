@@ -9,7 +9,17 @@
   </div>
   <section class="caja">
     <h3 class="caja-titulo">Medicamentos registrados</h3>
-    <p class="vacio-caja">Todavía no hay medicamentos registrados.</p>
+    <p class="caja-texto" id="cat-resumen">Cargando...</p>
+    <div class="cat-busqueda">
+      <label for="cat-buscar">Buscar</label>
+      <input type="search" id="cat-buscar" placeholder="Nombre, indicación o enfermedad" autocomplete="off">
+    </div>
+    <div class="casos cat-lista" id="cat-lista"></div>
   </section>
+  <p class="cat-aviso">Información de referencia con fines académicos. No sustituye la valoración de un profesional de la salud.</p>
 </div>
+{% endblock %}
+{% block scripts %}
+<link rel="stylesheet" href="/static/catalogo.css">
+<script src="/static/catalogo.js"></script>
 {% endblock %}
