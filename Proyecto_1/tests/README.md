@@ -15,6 +15,7 @@ Pruebas automatizadas del sistema, escritas con [pytest](https://docs.pytest.org
 | `test_api_rutas.py` | 20 | Las rutas de `app/api.py` con un motor simulado: el JSON de cada ruta coincide con `docs/contrato.md`, la API pide a Prolog el predicado correcto, un error del motor responde 503 y los valores peligrosos (`e1);halt(`, `caso1;halt`) se rechazan con 422 antes de llegar a Prolog. |
 | `test_contrato.py` | 30 | El contrato con Prolog (`docs/contrato.md`): que existan los 18 predicados que consulta Python y que cada caso tenga la cantidad de hechos acordada. **Se omiten (skipped) mientras no existan `reglas.pl` y `caso1.pl` a `caso3.pl`**, y se activan solas cuando se suban. |
 | `test_contradicciones.py` | 17 | La detección de contradicciones (issue #13, regla R8, `prolog/contradicciones.pl`): detecta declaración contra declaración, declaración contra evidencia y declaración contra antecedente, devuelve las dos partes, no repite la pareja, solo cuenta lo ya descubierto y no mezcla casos. 14 corren siempre con casos de ejemplo en un proceso aparte de SWI-Prolog. **3 se omiten (skipped) hasta que existan `reglas.pl` y los casos reales**, y comprueban las contradicciones que fija `docs/casos.md` para cada caso. |
+| `test_validacion.py` | 15 | **Exactitud del sistema** (`casos_validacion.py` define los casos). 13 casos con diagnóstico y tratamiento esperados: los 3 casos reales de `docs/casos.md` y 10 variantes (alergias, embarazo, enfermedades crónicas, medicamentos que toma el paciente, sin hallazgos descubiertos). Por cada caso se hacen 4 consultas: diagnóstico, medicamentos seguros, medicamentos descartados y si hay que referir al médico. Falla si algún caso se equivoca o si la exactitud global baja de 80 %. En el CI deja la tabla de resultados en el resumen del job. |
 
 Las pruebas de `test_motor.py`, `test_api.py` y `test_api_rutas.py` no dependen de las reglas reales. Usan archivos temporales, predicados de prueba o un motor simulado, para no romperse cuando cambie la base de conocimiento.
 
@@ -23,6 +24,10 @@ Las pruebas de `test_motor.py`, `test_api.py` y `test_api_rutas.py` no dependen 
 `test_contrato.py` fija lo que el equipo acordó en `docs/contrato.md`. Las reglas se entregan por partes, así que un predicado que todavía no existe en `reglas.pl` aparece como pendiente (`xfailed`) y no rompe el CI. Los predicados de la lista `ENTREGADOS` del archivo sí se exigen siempre: al entregar uno nuevo, se agrega a esa lista en el mismo pull request. Si una prueba falla, hay dos opciones: corregir los archivos de Prolog para que cumplan el contrato, o actualizar el contrato y esta prueba juntos, avisando al equipo.
 
 Para ver qué falta por entregar: `pytest tests/test_contrato.py -rx`. Para exigir el contrato completo antes de una entrega: `$env:CONTRATO_ESTRICTO=1; pytest` en PowerShell, o `CONTRATO_ESTRICTO=1 pytest` en Linux.
+
+## Cómo agregar un caso de validación
+
+Se suma un diccionario a la lista `CASOS` de `tests/casos_validacion.py`, con el caso real del que parte (`base`), los datos del paciente que cambian (`paciente`, opcional) y lo esperado: `diagnostico`, `seguros`, `descartados` y `referir`. Lo esperado debe salir del catálogo (`prolog/medicamentos.pl`) y de `docs/casos.md`, **no** de copiar lo que responde el motor: así la prueba detecta errores de las reglas. Si el caso cambia el paciente pero un hallazgo del caso dice otra cosa (por ejemplo el antecedente `a2` del caso 3 registra la hipertensión), el motor lo toma en cuenta.
 
 ## Requisitos
 
