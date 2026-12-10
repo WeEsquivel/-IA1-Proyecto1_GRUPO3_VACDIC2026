@@ -44,6 +44,31 @@ uvicorn app.main:app --reload
 
 La aplicación queda en http://127.0.0.1:8000, la comprobación de estado en http://127.0.0.1:8000/salud y la documentación de la API en http://127.0.0.1:8000/docs.
 
+## Ejecución con Docker
+
+Es la forma recomendada para correr el sistema igual en cualquier máquina. Solo se necesita [Docker](https://docs.docker.com/get-docker/) con Docker Compose; no hace falta instalar Python ni SWI-Prolog.
+
+```bash
+cd Proyecto_1
+docker compose up --build
+```
+
+Con ese único comando se construye la imagen y se levanta la aplicación en http://localhost:8000. La comprobación de estado queda en http://localhost:8000/salud y la documentación de la API en http://localhost:8000/docs.
+
+| Acción | Comando |
+|---|---|
+| Levantar en segundo plano | `docker compose up -d --build` |
+| Ver los registros | `docker compose logs -f` |
+| Ver el estado (`healthy` cuando está lista) | `docker compose ps` |
+| Detener y quitar el contenedor | `docker compose down` |
+| Reconstruir tras cambiar código o reglas | `docker compose up --build` |
+
+Notas:
+
+* El puerto 8000 debe estar libre. Para usar otro, cambiar `"8000:8000"` en `docker-compose.yml` (por ejemplo `"8080:8000"`).
+* Los cambios que se hagan desde la pantalla de administración se guardan dentro del contenedor y se pierden al ejecutar `docker compose down`. Los archivos de `prolog/` del repositorio no se modifican.
+* Las pruebas automatizadas no corren en el contenedor, sino con `pytest` (ver [`tests/README.md`](tests/README.md)).
+
 ## Cómo clonar el repositorio
 
 ```bash
