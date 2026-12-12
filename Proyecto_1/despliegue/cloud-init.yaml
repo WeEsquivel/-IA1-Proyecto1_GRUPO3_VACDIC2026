@@ -1,0 +1,11 @@
+#cloud-config
+# "User data" de la instancia EC2: al primer arranque instala Docker y despliega la aplicación.
+# El registro queda en /var/log/despliegue.log (y en /var/log/cloud-init-output.log).
+package_update: true
+packages:
+  - git
+runcmd:
+  - |
+    export RAMA=devops/issue-33-Despliegue-en-AWS
+    git clone --depth 1 --branch "$RAMA" https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026.git /opt/logic-detective
+    bash /opt/logic-detective/Proyecto_1/despliegue/desplegar.sh 2>&1 | tee -a /var/log/despliegue.log
