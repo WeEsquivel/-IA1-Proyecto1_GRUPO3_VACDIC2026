@@ -42,6 +42,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r app/requirements.txt -r requirements-dev.txt
-
+      
+      - name: Pruebas unitarias en Prolog (plunit)
+        env:
+          LC_ALL: C.UTF-8
+        run: swipl -f none -g ejecutar -t halt tests/prolog/reglas_test.pl
+        
       - name: Ejecutar pruebas
         run: pytest
