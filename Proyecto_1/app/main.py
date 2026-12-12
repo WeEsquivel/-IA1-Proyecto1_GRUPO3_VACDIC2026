@@ -8,6 +8,7 @@ from fastapi.templating import Jinja2Templates
 
 from app.administracion import router as administracion
 from app.administracion_casos import router as administracion_casos
+from app.analisis import router as analisis
 from app.api import router
 from app.bitacora import RegistroDeAcciones, router as bitacora
 from app.consulta import router as consulta
@@ -28,6 +29,7 @@ app = FastAPI(title="Logic Detective: Diagnóstico y Farmacia", lifespan=ciclo_d
 app.include_router(router)
 app.include_router(consulta)
 app.include_router(bitacora)
+app.include_router(analisis)
 app.include_router(administracion)
 app.include_router(administracion_casos)
 app.add_middleware(RegistroDeAcciones)

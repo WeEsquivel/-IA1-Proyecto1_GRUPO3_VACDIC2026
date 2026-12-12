@@ -4,7 +4,7 @@ Anota cada acción del usuario con su fecha y hora, y se puede consultar desde:
 - Pantalla de consulta (GET /api/casos/{caso}/bitacora)
 - Python (`from app.bitacora import bitacora; bitacora.entradas("caso1")`
 
-Cómo: Un middleware mira las respuestas de las acciones del usuario y, si salieron bien, anota una frase . Así no hay que tocar cada endpoint.
+Cómo: Un middleware mira las respuestas de las acciones del usuario y, si salieron bien, anota una frase. Así no hay que tocar cada endpoint.
 Para una acción nueva, basta con agregar una fila a ACCIONES.
 
 Se guarda en memoria, por caso, y se borra al reiniciar el caso, igual que lo que Prolog tiene descubierto (`descubierto/2`).
@@ -62,7 +62,7 @@ class Bitacora:
 bitacora = Bitacora()
 
 
-# ---------------------------------------------------------------- acciones que se anotan
+# ---------------------------------------------------------------- qué se anota
 
 def _interrogar(bit, m, datos):
     caso, tipo = m.group(1), m.group(2)
@@ -108,33 +108,61 @@ def _reiniciar(bit, m, datos):
     bit.reiniciar(m.group(1))
 
 
-# (ruta, qué hacer). Todas son POST y solo cuentan si la respuesta fue exitosa.
+def _criterios(bit, m, datos):
+    bit.registrar(m.group(1), "analisis", "Analizó los criterios de las enfermedades candidatas.")
+
+
+def _contradicciones(bit, m, datos):
+    n = len(datos["contradicciones"])
+    detalle = "todavía no encontró ninguna." if n == 0 else f"encontró {n}."
+    bit.registrar(m.group(1), "analisis", f"Revisó las contradicciones: {detalle}")
+
+
+def _probabilidad(bit, m, datos):
+    texto = "Consultó la probabilidad de cada enfermedad."
+    if not datos["probabilidades"]:
+        texto += " Todavía no hay información suficiente."
+    bit.registrar(m.group(1), "analisis", texto)
+
+
+def _pista(bit, m, datos):
+    pista = datos.get("pista")
+    if pista:
+        bit.registrar(m.group(1), "pista", f"Pidió una pista: «{pista}»")
+
+
+# (método, ruta, qué hacer). Solo cuentan si la respuesta fue exitosa.
 ACCIONES = [
-    (re.compile(r"^/api/casos/(caso[0-9]+)/interrogar/(paciente|familiar|antecedentes)$"), _interrogar),
-    (re.compile(r"^/api/casos/(caso[0-9]+)/examinar/(examen|pruebas)$"), _examinar),
-    (re.compile(r"^/api/casos/(caso[0-9]+)/diagnosticar$"), _diagnosticar),
-    (re.compile(r"^/api/casos/(caso[0-9]+)/revelar/([a-z][a-z0-9_]*)$"), _revelar),
-    (re.compile(r"^/api/casos/(caso[0-9]+)/reiniciar$"), _reiniciar),
+    ("POST", re.compile(r"^/api/casos/(caso[0-9]+)/interrogar/(paciente|familiar|antecedentes)$"), _interrogar),
+    ("POST", re.compile(r"^/api/casos/(caso[0-9]+)/examinar/(examen|pruebas)$"), _examinar),
+    ("POST", re.compile(r"^/api/casos/(caso[0-9]+)/diagnosticar$"), _diagnosticar),
+    ("POST", re.compile(r"^/api/casos/(caso[0-9]+)/revelar/([a-z][a-z0-9_]*)$"), _revelar),
+    ("POST", re.compile(r"^/api/casos/(caso[0-9]+)/reiniciar$"), _reiniciar),
+    ("GET", re.compile(r"^/api/casos/(caso[0-9]+)/analisis/criterios$"), _criterios),
+    ("GET", re.compile(r"^/api/casos/(caso[0-9]+)/analisis/contradicciones$"), _contradicciones),
+    ("GET", re.compile(r"^/api/casos/(caso[0-9]+)/analisis/probabilidad$"), _probabilidad),
+    ("GET", re.compile(r"^/api/casos/(caso[0-9]+)/analisis/pista$"), _pista),
 ]
 
 
-def _buscar(ruta: str):
-    for patron, manejador in ACCIONES:
-        m = patron.match(ruta)
-        if m:
-            return manejador, m
+def _buscar(metodo: str, ruta: str):
+    for metodo_accion, patron, manejador in ACCIONES:
+        if metodo == metodo_accion:
+            m = patron.match(ruta)
+            if m:
+                return manejador, m
     return None
 
 
 class RegistroDeAcciones:
-    #Middleware. Pasa la respuesta y anota la acción.
+    """Middleware ASGI. Deja pasar la respuesta tal cual y anota la acción antes de enviar el final."""
 
     def __init__(self, app, bitacora: Bitacora = bitacora):
         self.app = app
         self.bitacora = bitacora
 
     async def __call__(self, scope, receive, send):
-        accion = _buscar(scope["path"]) if scope["type"] == "http" and scope["method"] == "POST" else None
+        accion = _buscar(scope["method"], scope["path"]) if scope["type"] == "http" else None
         if accion is None:
             await self.app(scope, receive, send)
             return

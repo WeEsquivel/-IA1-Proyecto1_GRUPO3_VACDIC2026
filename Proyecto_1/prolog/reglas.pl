@@ -166,10 +166,11 @@ complicacion(Caso, Enf, Otra) :-
 % En interacciones va la lista de medicamentos que el paciente no debe tomar a la vez.
 :- multifile medicamento/6, indicado/2, alternativa_de/2, requiere_medico/1.
 
-% Medicamentos que se consideran para el diagnóstico más probable.
+% Medicamentos que se consideran para el diagnóstico más probable (sin duplicados).
 med_candidato(Caso, Med) :-
     diagnostico_probable(Caso, Enf),
-    indicado(Enf, Med).
+    setof(M, indicado(Enf, M), Meds),
+    member(Med, Meds).
 
 % Pasa un átomo como hipertension_arterial a texto legible.
 legible(Atomo, Texto) :-

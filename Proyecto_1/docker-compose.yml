@@ -1,0 +1,8 @@
+services:
+  app:
+    build: .
+    image: logic-detective:latest
+    container_name: logic-detective
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
