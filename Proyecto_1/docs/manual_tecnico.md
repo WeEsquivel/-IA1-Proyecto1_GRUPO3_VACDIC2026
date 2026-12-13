@@ -823,8 +823,6 @@ sudo bash /opt/logic-detective/Proyecto_1/despliegue/desplegar.sh
 sudo RAMA=main bash /opt/logic-detective/Proyecto_1/despliegue/desplegar.sh
 ```
  
-**Datos del despliegue** `[COMPLETAR]`
- 
 | Dato | Valor |
 |---|---|
 | URL pública | `http://13.184.5.43/` |
