@@ -1,7 +1,5 @@
 # Contrato Prolog y Python
 
-Logic Detective: Diagnóstico y Farmacia. Issue #7.
-
 Este documento fija cómo se hablan Prolog y Python: qué hechos existen, qué predicados puede consultar la aplicación y en qué formato vuelven las respuestas. Con esto, quien trabaja en Prolog y quien trabaja en la app pueden avanzar al mismo tiempo sin esperarse.
 
 ## 1. Acuerdos generales

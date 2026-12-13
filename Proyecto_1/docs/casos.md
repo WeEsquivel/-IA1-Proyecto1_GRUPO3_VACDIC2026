@@ -1,9 +1,5 @@
 # Investigación médica y elección de los 3 casos
 
-*Logic Detective: Diagnóstico y Farmacia · Issue #6 · Laboratorio de Inteligencia Artificial 1 · Escuela de Vacaciones Diciembre 2026*
-
-> **Aviso:** sistema con fines exclusivamente académicos. La información médica es general, no sustituye el criterio de un profesional de la salud y no debe usarse con pacientes reales.
-
 ## 1. Casos elegidos
 
 Se eligen los **3 casos propuestos en el enunciado**, con sus enfermedades candidatas. No se solicita sustitución al tutor.
