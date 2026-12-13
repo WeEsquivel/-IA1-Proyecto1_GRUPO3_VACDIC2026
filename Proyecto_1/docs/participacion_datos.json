@@ -1,0 +1,3620 @@
+{
+ "repo": {
+  "nameWithOwner": "WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026",
+  "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026"
+ },
+ "issues": [
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-10T04:51:35Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5QTRw",
+     "name": "enhancement",
+     "description": "New feature or request",
+     "color": "a2eeef"
+    }
+   ],
+   "milestone": {
+    "number": 4,
+    "title": "M4 Despliegue y documentación",
+    "description": "App en la nube, manuales, diagramas y documentación de la base de conocimiento",
+    "dueOn": "2026-12-10T00:00:00Z"
+   },
+   "number": 73,
+   "state": "CLOSED",
+   "title": "Catálogo de medicamentos",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/73"
+  },
+  {
+   "assignees": [],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieTA",
+     "name": "docs",
+     "description": "Documentación, tablero y entregables escritos",
+     "color": "F9A825"
+    }
+   ],
+   "milestone": {
+    "number": 5,
+    "title": "M5 Cierre",
+    "description": "Informe de participación, presentación, revisión final y entrega en UEDI",
+    "dueOn": "2026-12-11T00:00:00Z"
+   },
+   "number": 41,
+   "state": "OPEN",
+   "title": "Revisión final y entrega en UEDI",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/41"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-13T01:10:40Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieTA",
+     "name": "docs",
+     "description": "Documentación, tablero y entregables escritos",
+     "color": "F9A825"
+    }
+   ],
+   "milestone": {
+    "number": 5,
+    "title": "M5 Cierre",
+    "description": "Informe de participación, presentación, revisión final y entrega en UEDI",
+    "dueOn": "2026-12-11T00:00:00Z"
+   },
+   "number": 40,
+   "state": "CLOSED",
+   "title": "Presentación de 5 minutos",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/40"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieTA",
+     "name": "docs",
+     "description": "Documentación, tablero y entregables escritos",
+     "color": "F9A825"
+    }
+   ],
+   "milestone": {
+    "number": 5,
+    "title": "M5 Cierre",
+    "description": "Informe de participación, presentación, revisión final y entrega en UEDI",
+    "dueOn": "2026-12-11T00:00:00Z"
+   },
+   "number": 39,
+   "state": "OPEN",
+   "title": "Informe de participación",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/39"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-13T05:56:49Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieTA",
+     "name": "docs",
+     "description": "Documentación, tablero y entregables escritos",
+     "color": "F9A825"
+    }
+   ],
+   "milestone": {
+    "number": 5,
+    "title": "M5 Cierre",
+    "description": "Informe de participación, presentación, revisión final y entrega en UEDI",
+    "dueOn": "2026-12-11T00:00:00Z"
+   },
+   "number": 38,
+   "state": "CLOSED",
+   "title": "Capturas del tablero por milestone",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/38"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDODMzHww",
+     "login": "alvarado-angel",
+     "name": "Angel Alvarado",
+     "databaseId": 214747075
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-13T00:06:43Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieTA",
+     "name": "docs",
+     "description": "Documentación, tablero y entregables escritos",
+     "color": "F9A825"
+    }
+   ],
+   "milestone": {
+    "number": 4,
+    "title": "M4 Despliegue y documentación",
+    "description": "App en la nube, manuales, diagramas y documentación de la base de conocimiento",
+    "dueOn": "2026-12-10T00:00:00Z"
+   },
+   "number": 37,
+   "state": "CLOSED",
+   "title": "Documentar base de conocimiento, fuentes y pruebas",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/37"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOCYkGbQ",
+     "login": "CessarFr",
+     "name": "",
+     "databaseId": 159975021
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-10T18:10:24Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieTA",
+     "name": "docs",
+     "description": "Documentación, tablero y entregables escritos",
+     "color": "F9A825"
+    }
+   ],
+   "milestone": {
+    "number": 4,
+    "title": "M4 Despliegue y documentación",
+    "description": "App en la nube, manuales, diagramas y documentación de la base de conocimiento",
+    "dueOn": "2026-12-10T00:00:00Z"
+   },
+   "number": 36,
+   "state": "CLOSED",
+   "title": "Diagrama de flujo y arquitectura",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/36"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-13T05:29:29Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieTA",
+     "name": "docs",
+     "description": "Documentación, tablero y entregables escritos",
+     "color": "F9A825"
+    }
+   ],
+   "milestone": {
+    "number": 4,
+    "title": "M4 Despliegue y documentación",
+    "description": "App en la nube, manuales, diagramas y documentación de la base de conocimiento",
+    "dueOn": "2026-12-10T00:00:00Z"
+   },
+   "number": 35,
+   "state": "CLOSED",
+   "title": "Manual de usuario",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/35"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOBeuFzQ",
+     "login": "WeEsquivel",
+     "name": "Wylson Esquivel",
+     "databaseId": 99321293
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-13T05:36:22Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieTA",
+     "name": "docs",
+     "description": "Documentación, tablero y entregables escritos",
+     "color": "F9A825"
+    }
+   ],
+   "milestone": {
+    "number": 4,
+    "title": "M4 Despliegue y documentación",
+    "description": "App en la nube, manuales, diagramas y documentación de la base de conocimiento",
+    "dueOn": "2026-12-10T00:00:00Z"
+   },
+   "number": 34,
+   "state": "CLOSED",
+   "title": "Manual técnico",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/34"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOBeuFzQ",
+     "login": "WeEsquivel",
+     "name": "Wylson Esquivel",
+     "databaseId": 99321293
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-12T07:57:01Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieDw",
+     "name": "devops",
+     "description": "Docker, CI/CD, pruebas y despliegue",
+     "color": "2E7D32"
+    }
+   ],
+   "milestone": {
+    "number": 4,
+    "title": "M4 Despliegue y documentación",
+    "description": "App en la nube, manuales, diagramas y documentación de la base de conocimiento",
+    "dueOn": "2026-12-10T00:00:00Z"
+   },
+   "number": 33,
+   "state": "CLOSED",
+   "title": "Despliegue en VM de AWS o GCP",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/33"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOBeuFzQ",
+     "login": "WeEsquivel",
+     "name": "Wylson Esquivel",
+     "databaseId": 99321293
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-12T06:37:50Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieDw",
+     "name": "devops",
+     "description": "Docker, CI/CD, pruebas y despliegue",
+     "color": "2E7D32"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 32,
+   "state": "CLOSED",
+   "title": "Pruebas de Prolog con plunit",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/32"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOBeuFzQ",
+     "login": "WeEsquivel",
+     "name": "Wylson Esquivel",
+     "databaseId": 99321293
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-10T12:57:45Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieDw",
+     "name": "devops",
+     "description": "Docker, CI/CD, pruebas y despliegue",
+     "color": "2E7D32"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 31,
+   "state": "CLOSED",
+   "title": "Pruebas automatizadas (10 casos, 80 %)",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/31"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T04:07:45Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 30,
+   "state": "CLOSED",
+   "title": "Admin: medicamentos y visor de la base de conocimiento",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/30"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOCYkGbQ",
+     "login": "CessarFr",
+     "name": "",
+     "databaseId": 159975021
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T22:50:33Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 29,
+   "state": "CLOSED",
+   "title": "Admin: casos y datos clínicos",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/29"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOCYkGbQ",
+     "login": "CessarFr",
+     "name": "",
+     "databaseId": 159975021
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-09T19:17:47Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 28,
+   "state": "CLOSED",
+   "title": "Informe final del caso",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/28"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-09T17:33:09Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 27,
+   "state": "CLOSED",
+   "title": "Bitácora de consulta",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/27"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOCYkGbQ",
+     "login": "CessarFr",
+     "name": "",
+     "databaseId": 159975021
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T22:47:23Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 26,
+   "state": "CLOSED",
+   "title": "Consulta: diagnóstico final, tratamiento y explicación",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/26"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-10T02:57:53Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 25,
+   "state": "CLOSED",
+   "title": "Consulta: criterios, exclusión, contradicciones, pista y probabilidad",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/25"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOCYkGbQ",
+     "login": "CessarFr",
+     "name": "",
+     "databaseId": 159975021
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T04:04:31Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 24,
+   "state": "CLOSED",
+   "title": "Consulta: examen, pruebas y línea temporal",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/24"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOCYkGbQ",
+     "login": "CessarFr",
+     "name": "",
+     "databaseId": 159975021
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-07T20:11:29Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 23,
+   "state": "CLOSED",
+   "title": "Consulta: caso, paciente, candidatas e interrogatorio",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/23"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDODMzHww",
+     "login": "alvarado-angel",
+     "name": "Angel Alvarado",
+     "databaseId": 214747075
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-09T19:14:12Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 22,
+   "state": "CLOSED",
+   "title": "Caso 3: datos y reglas",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/22"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDODMzHww",
+     "login": "alvarado-angel",
+     "name": "Angel Alvarado",
+     "databaseId": 214747075
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-09T17:36:25Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 3,
+    "title": "M3 Sistema completo",
+    "description": "Casos 2 y 3, módulo de consulta, módulo admin, bitácora, informe final y pruebas automatizadas",
+    "dueOn": "2026-12-09T00:00:00Z"
+   },
+   "number": 21,
+   "state": "CLOSED",
+   "title": "Caso 2: datos y reglas",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/21"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOBeuFzQ",
+     "login": "WeEsquivel",
+     "name": "Wylson Esquivel",
+     "databaseId": 99321293
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-10T12:54:13Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieDw",
+     "name": "devops",
+     "description": "Docker, CI/CD, pruebas y despliegue",
+     "color": "2E7D32"
+    }
+   ],
+   "milestone": {
+    "number": 2,
+    "title": "M2 Núcleo funcional",
+    "description": "Caso 1 completo en Prolog, catálogo de medicamentos, integración Python-Prolog, Docker básico",
+    "dueOn": "2026-12-07T00:00:00Z"
+   },
+   "number": 20,
+   "state": "CLOSED",
+   "title": "Dockerfile y docker-compose",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/20"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-07T23:25:27Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 2,
+    "title": "M2 Núcleo funcional",
+    "description": "Caso 1 completo en Prolog, catálogo de medicamentos, integración Python-Prolog, Docker básico",
+    "dueOn": "2026-12-07T00:00:00Z"
+   },
+   "number": 19,
+   "state": "CLOSED",
+   "title": "Pantalla de inicio",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/19"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOCYkGbQ",
+     "login": "CessarFr",
+     "name": "",
+     "databaseId": 159975021
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-06T18:24:31Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 2,
+    "title": "M2 Núcleo funcional",
+    "description": "Caso 1 completo en Prolog, catálogo de medicamentos, integración Python-Prolog, Docker básico",
+    "dueOn": "2026-12-07T00:00:00Z"
+   },
+   "number": 18,
+   "state": "CLOSED",
+   "title": "Servicio de integración Python↔Prolog",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/18"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDODMzHww",
+     "login": "alvarado-angel",
+     "name": "Angel Alvarado",
+     "databaseId": 214747075
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T17:26:37Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 2,
+    "title": "M2 Núcleo funcional",
+    "description": "Caso 1 completo en Prolog, catálogo de medicamentos, integración Python-Prolog, Docker básico",
+    "dueOn": "2026-12-07T00:00:00Z"
+   },
+   "number": 17,
+   "state": "CLOSED",
+   "title": "Explicación de reglas activadas",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/17"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDODMzHww",
+     "login": "alvarado-angel",
+     "name": "Angel Alvarado",
+     "databaseId": 214747075
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T17:13:07Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 2,
+    "title": "M2 Núcleo funcional",
+    "description": "Caso 1 completo en Prolog, catálogo de medicamentos, integración Python-Prolog, Docker básico",
+    "dueOn": "2026-12-07T00:00:00Z"
+   },
+   "number": 16,
+   "state": "CLOSED",
+   "title": "Recomendación y descarte de medicamentos",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/16"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T00:01:31Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 2,
+    "title": "M2 Núcleo funcional",
+    "description": "Caso 1 completo en Prolog, catálogo de medicamentos, integración Python-Prolog, Docker básico",
+    "dueOn": "2026-12-07T00:00:00Z"
+   },
+   "number": 15,
+   "state": "CLOSED",
+   "title": "Catálogo de 15 medicamentos",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/15"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDODMzHww",
+     "login": "alvarado-angel",
+     "name": "Angel Alvarado",
+     "databaseId": 214747075
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T16:37:03Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 2,
+    "title": "M2 Núcleo funcional",
+    "description": "Caso 1 completo en Prolog, catálogo de medicamentos, integración Python-Prolog, Docker básico",
+    "dueOn": "2026-12-07T00:00:00Z"
+   },
+   "number": 14,
+   "state": "CLOSED",
+   "title": "Probabilidad y diagnóstico más probable",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/14"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOBeuFzQ",
+     "login": "WeEsquivel",
+     "name": "Wylson Esquivel",
+     "databaseId": 99321293
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T16:20:25Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 2,
+    "title": "M2 Núcleo funcional",
+    "description": "Caso 1 completo en Prolog, catálogo de medicamentos, integración Python-Prolog, Docker básico",
+    "dueOn": "2026-12-07T00:00:00Z"
+   },
+   "number": 13,
+   "state": "CLOSED",
+   "title": "Detección de contradicciones",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/13"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDODMzHww",
+     "login": "alvarado-angel",
+     "name": "Angel Alvarado",
+     "databaseId": 214747075
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T05:20:54Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 2,
+    "title": "M2 Núcleo funcional",
+    "description": "Caso 1 completo en Prolog, catálogo de medicamentos, integración Python-Prolog, Docker básico",
+    "dueOn": "2026-12-07T00:00:00Z"
+   },
+   "number": 12,
+   "state": "CLOSED",
+   "title": "Exclusión, no descartables y síntomas de alarma",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/12"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDODMzHww",
+     "login": "alvarado-angel",
+     "name": "Angel Alvarado",
+     "databaseId": 214747075
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T04:51:06Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 2,
+    "title": "M2 Núcleo funcional",
+    "description": "Caso 1 completo en Prolog, catálogo de medicamentos, integración Python-Prolog, Docker básico",
+    "dueOn": "2026-12-07T00:00:00Z"
+   },
+   "number": 11,
+   "state": "CLOSED",
+   "title": "Caso 1: compatibilidad y criterios mínimos",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/11"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDODMzHww",
+     "login": "alvarado-angel",
+     "name": "Angel Alvarado",
+     "databaseId": 214747075
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-08T03:30:02Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 2,
+    "title": "M2 Núcleo funcional",
+    "description": "Caso 1 completo en Prolog, catálogo de medicamentos, integración Python-Prolog, Docker básico",
+    "dueOn": "2026-12-07T00:00:00Z"
+   },
+   "number": 10,
+   "state": "CLOSED",
+   "title": "Caso 1: datos clínicos",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/10"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOCYkGbQ",
+     "login": "CessarFr",
+     "name": "",
+     "databaseId": 159975021
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-06T17:04:40Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 1,
+    "title": "M1 Fundamentos",
+    "description": "Repo, protección de rama, CI, tablero, backlog, casos elegidos, contrato Prolog-Python, esqueleto de app y prueba de PySwip",
+    "dueOn": "2026-12-05T00:00:00Z"
+   },
+   "number": 9,
+   "state": "CLOSED",
+   "title": "Prueba de concepto de PySwip",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/9"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOCYkGbQ",
+     "login": "CessarFr",
+     "name": "",
+     "databaseId": 159975021
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-06T17:06:21Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idkQ",
+     "name": "python",
+     "description": "Aplicación web, API e integración con PySwip",
+     "color": "1565C0"
+    }
+   ],
+   "milestone": {
+    "number": 1,
+    "title": "M1 Fundamentos",
+    "description": "Repo, protección de rama, CI, tablero, backlog, casos elegidos, contrato Prolog-Python, esqueleto de app y prueba de PySwip",
+    "dueOn": "2026-12-05T00:00:00Z"
+   },
+   "number": 8,
+   "state": "CLOSED",
+   "title": "Esqueleto de la app web y API",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/8"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDODMzHww",
+     "login": "alvarado-angel",
+     "name": "Angel Alvarado",
+     "databaseId": 214747075
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-06T01:22:16Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 1,
+    "title": "M1 Fundamentos",
+    "description": "Repo, protección de rama, CI, tablero, backlog, casos elegidos, contrato Prolog-Python, esqueleto de app y prueba de PySwip",
+    "dueOn": "2026-12-05T00:00:00Z"
+   },
+   "number": 7,
+   "state": "CLOSED",
+   "title": "Definir el contrato Prolog↔Python",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/7"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDODMzHww",
+     "login": "alvarado-angel",
+     "name": "Angel Alvarado",
+     "databaseId": 214747075
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-06T01:16:01Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5idPQ",
+     "name": "prolog",
+     "description": "Base de conocimiento y reglas en Prolog",
+     "color": "7B1FA2"
+    }
+   ],
+   "milestone": {
+    "number": 1,
+    "title": "M1 Fundamentos",
+    "description": "Repo, protección de rama, CI, tablero, backlog, casos elegidos, contrato Prolog-Python, esqueleto de app y prueba de PySwip",
+    "dueOn": "2026-12-05T00:00:00Z"
+   },
+   "number": 6,
+   "state": "CLOSED",
+   "title": "Investigación médica y elección de los 3 casos",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/6"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-06T17:58:23Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieTA",
+     "name": "docs",
+     "description": "Documentación, tablero y entregables escritos",
+     "color": "F9A825"
+    }
+   ],
+   "milestone": {
+    "number": 1,
+    "title": "M1 Fundamentos",
+    "description": "Repo, protección de rama, CI, tablero, backlog, casos elegidos, contrato Prolog-Python, esqueleto de app y prueba de PySwip",
+    "dueOn": "2026-12-05T00:00:00Z"
+   },
+   "number": 5,
+   "state": "CLOSED",
+   "title": "Visión del producto y usuario objetivo",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/5"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOC9Utfw",
+     "login": "sebastian201602929",
+     "name": "Sebastián Gómez Lavarreda",
+     "databaseId": 198520191
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-06T17:56:37Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieTA",
+     "name": "docs",
+     "description": "Documentación, tablero y entregables escritos",
+     "color": "F9A825"
+    }
+   ],
+   "milestone": {
+    "number": 1,
+    "title": "M1 Fundamentos",
+    "description": "Repo, protección de rama, CI, tablero, backlog, casos elegidos, contrato Prolog-Python, esqueleto de app y prueba de PySwip",
+    "dueOn": "2026-12-05T00:00:00Z"
+   },
+   "number": 4,
+   "state": "CLOSED",
+   "title": "Configurar GitHub Project, etiquetas y milestones",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/4"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOBeuFzQ",
+     "login": "WeEsquivel",
+     "name": "Wylson Esquivel",
+     "databaseId": 99321293
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-06T20:02:50Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieDw",
+     "name": "devops",
+     "description": "Docker, CI/CD, pruebas y despliegue",
+     "color": "2E7D32"
+    }
+   ],
+   "milestone": {
+    "number": 1,
+    "title": "M1 Fundamentos",
+    "description": "Repo, protección de rama, CI, tablero, backlog, casos elegidos, contrato Prolog-Python, esqueleto de app y prueba de PySwip",
+    "dueOn": "2026-12-05T00:00:00Z"
+   },
+   "number": 3,
+   "state": "CLOSED",
+   "title": "CI básico con GitHub Actions",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/3"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOBeuFzQ",
+     "login": "WeEsquivel",
+     "name": "Wylson Esquivel",
+     "databaseId": 99321293
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-06T00:08:52Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieDw",
+     "name": "devops",
+     "description": "Docker, CI/CD, pruebas y despliegue",
+     "color": "2E7D32"
+    }
+   ],
+   "milestone": {
+    "number": 1,
+    "title": "M1 Fundamentos",
+    "description": "Repo, protección de rama, CI, tablero, backlog, casos elegidos, contrato Prolog-Python, esqueleto de app y prueba de PySwip",
+    "dueOn": "2026-12-05T00:00:00Z"
+   },
+   "number": 2,
+   "state": "CLOSED",
+   "title": "Proteger la rama main",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/2"
+  },
+  {
+   "assignees": [
+    {
+     "id": "U_kgDOBeuFzQ",
+     "login": "WeEsquivel",
+     "name": "Wylson Esquivel",
+     "databaseId": 99321293
+    }
+   ],
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "closedAt": "2026-12-05T06:30:16Z",
+   "labels": [
+    {
+     "id": "LA_kwDOWHWVUM8AAAADG5ieDw",
+     "name": "devops",
+     "description": "Docker, CI/CD, pruebas y despliegue",
+     "color": "2E7D32"
+    }
+   ],
+   "milestone": {
+    "number": 1,
+    "title": "M1 Fundamentos",
+    "description": "Repo, protección de rama, CI, tablero, backlog, casos elegidos, contrato Prolog-Python, esqueleto de app y prueba de PySwip",
+    "dueOn": "2026-12-05T00:00:00Z"
+   },
+   "number": 1,
+   "state": "CLOSED",
+   "title": "Crear repositorio y estructura base",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/1"
+  }
+ ],
+ "prs": [
+  {
+   "additions": 8,
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "body": "- Una captura al cierre de cada uno de los 5 milestones\n- Guardadas en docs/ y enlazadas en la documentación técnica\n\nCloses: #38 .",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjznA",
+     "number": 38,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/38"
+    }
+   ],
+   "deletions": 2,
+   "mergedAt": "2026-12-13T05:56:48Z",
+   "number": 85,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABeJhHag",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-13T05:54:53Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "77da33faca59bd0ead5c3af6bd2ddefe2a916b8a"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Capturas de los Milestones en el tablero",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/85"
+  },
+  {
+   "additions": 220,
+   "author": {
+    "id": "U_kgDOBeuFzQ",
+    "is_bot": false,
+    "login": "WeEsquivel",
+    "name": "Wylson Esquivel"
+   },
+   "body": "Closes #33 \n\nResponsable sugerido: DevOps y QA\n\nHistoria: Como equipo, queremos el sistema accesible en la nube para demostrarlo en la calificación.\nCriterios de aceptación:\n-VM creada y sistema desplegado con Docker Compose\n-Accesible desde una URL o IP pública y probado por otro integrante\n-Pasos de despliegue documentados",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjfyQ",
+     "number": 33,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/33"
+    }
+   ],
+   "deletions": 1,
+   "mergedAt": "2026-12-13T05:47:37Z",
+   "number": 84,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABeJfeFw",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-13T05:47:30Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "dfd2a23a6c0cf65ad848a2a5fdbbd999aa0ea9cb"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Closes #33 -Despliegue en AWS y documetacion",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/84"
+  },
+  {
+   "additions": 442,
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "body": "- Pasos detallados con capturas de pantalla\n- Sección de resolución de problemas comunes\n- Cubre el módulo de consulta y el administrativo\n\nCloses: #35.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjoEw",
+     "number": 35,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/35"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-13T05:29:28Z",
+   "number": 83,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABeJb8RQ",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-13T05:29:20Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "77de5d1f29556d4f1c74e8770dce6bde73c747e2"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Manual de usuario",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/83"
+  },
+  {
+   "additions": 973,
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "body": "Guía de instalación, arquitectura, roles del equipo y evolución del kanban por milestone.\n\nCloses #34.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjkCg",
+     "number": 34,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/34"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-13T05:36:21Z",
+   "number": 82,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABeJdMCA",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-13T05:36:14Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "4107763388d518f5a23b72f81193f9fd8fd7e0a7"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Manual tecnico",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/82"
+  },
+  {
+   "additions": 0,
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "body": "Se agrega el PDF con la presentación para la calificación.\n- [Cubre problema, usuario, propuesta de valor y demostración del sistema.\n\nCloses: #40.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYj73A",
+     "number": 40,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/40"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-13T01:10:39Z",
+   "number": 81,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABeIE07w",
+     "author": {
+      "login": "alvarado-angel"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "nice, aprendiste a hacer presentaciones.",
+     "submittedAt": "2026-12-13T01:10:29Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [
+      {
+       "content": "LAUGH",
+       "users": {
+        "totalCount": 1
+       }
+      }
+     ],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "a1c8d9e4381d03d42556f9e3f09226bae8ca063d"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Presentación para calificación.",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/81"
+  },
+  {
+   "additions": 236,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Agregamos docs/base_conocimiento.md con la especificación completa de los hechos y las 10 reglas de inferencia de los 3 casos clínicos, el análisis técnico de listas, recursividad, unificación, negación y cortes en Prolog, las fuentes médicas consultadas y los resultados de la suite de pruebas con pytest. También actualizamos el índice en docs/README.md.\n\nCloses #37",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjv6w",
+     "number": 37,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/37"
+    }
+   ],
+   "deletions": 21,
+   "mergedAt": "2026-12-13T00:06:35Z",
+   "number": 80,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABeHwmcA",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-13T00:06:28Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "99a2d950d67c41c6ff0fdef2ace917cdf1c8f581"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Docs/37 base conocimiento fuentes pruebas",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/80"
+  },
+  {
+   "additions": 108,
+   "author": {
+    "id": "U_kgDOBeuFzQ",
+    "is_bot": false,
+    "login": "WeEsquivel",
+    "name": "Wylson Esquivel"
+   },
+   "body": "Closse #33 \r\n\r\nResponsable sugerido: DevOps y QA\r\nHistoria: Como equipo, queremos el sistema accesible en la nube para demostrarlo en la calificación.\r\nCriterios de aceptación:\r\n\r\n- VM creada y sistema desplegado con Docker Compose\r\n- Accesible desde una URL o IP pública y probado por otro integrante\r\n- Pasos de despliegue documentados\r\n",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjfyQ",
+     "number": 33,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/33"
+    }
+   ],
+   "deletions": 1,
+   "mergedAt": "2026-12-12T07:57:00Z",
+   "number": 79,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABeDZlFg",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-12T07:56:53Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "d6aa53189cdc3529954822c7460edb707d800b64"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Issue #33, Parte 1",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/79"
+  },
+  {
+   "additions": 505,
+   "author": {
+    "id": "U_kgDOBeuFzQ",
+    "is_bot": false,
+    "login": "WeEsquivel",
+    "name": "Wylson Esquivel"
+   },
+   "body": "Issue #32 \n\nResponsable sugerido: DevOps y QA (apoyo: Conocimiento)\n\nHistoria: Como equipo, queremos probar las reglas directamente en Prolog para detectar errores en el motor.\n\nCriterios de aceptación:\n\n- Pruebas unitarias en plunit para compatibilidad, exclusión, contradicciones y medicamentos\n- Integradas al flujo de CI\n- Cubren los 3 casos",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjcFw",
+     "number": 32,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/32"
+    }
+   ],
+   "deletions": 5,
+   "mergedAt": "2026-12-12T06:37:49Z",
+   "number": 78,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABeDC_XA",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-12T06:37:42Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "6b15f65e5673754f7c2b60f693d1f74dda154c2e"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega pruebas unitarias en plunit",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/78"
+  },
+  {
+   "additions": 13,
+   "author": {
+    "id": "U_kgDOCYkGbQ",
+    "is_bot": false,
+    "login": "CessarFr",
+    "name": ""
+   },
+   "body": "Agrega el diagrama de flujo de la consulta y el de arquitectura del sistema, junto con una página que los explica.\n\nCloses #36",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjsbg",
+     "number": 36,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/36"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-10T18:10:23Z",
+   "number": 77,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdqWrWQ",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "Que pro",
+     "submittedAt": "2026-12-10T18:10:16Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "b4f4a98851bd514ea9eb3aea202328f71dceb2aa"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega los diagramas de flujo y de arquitectura",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/77"
+  },
+  {
+   "additions": 310,
+   "author": {
+    "id": "U_kgDOBeuFzQ",
+    "is_bot": false,
+    "login": "WeEsquivel",
+    "name": "Wylson Esquivel"
+   },
+   "body": "Issue #31 \n\nResponsable sugerido: DevOps y QA\n\nHistoria: Como equipo, queremos pruebas automáticas que demuestren que el sistema acierta.\n\nCriterios de aceptación:\n\n\n-Al menos 10 casos de prueba con diagnóstico y tratamiento esperados\n\n-Al menos 80 % de las consultas evaluadas resueltas correctamente\n\n-Se ejecutan en CI en cada PR\n",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjYBg",
+     "number": 31,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/31"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-10T12:57:44Z",
+   "number": 76,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdlSgwA",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-10T12:57:31Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "1f300f3731d60a48a4c7f83c2cc23bc3ac925f8c"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Devops/issue 31 pruebas automatizadas",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/76"
+  },
+  {
+   "additions": 77,
+   "author": {
+    "id": "U_kgDOBeuFzQ",
+    "is_bot": false,
+    "login": "WeEsquivel",
+    "name": "Wylson Esquivel"
+   },
+   "body": "Issue #20 \n\nResponsable sugerido: DevOps y QA\n\nHistoria: Como equipo, queremos contenerizar el sistema para correrlo igual en cualquier máquina.\n\nCriterios de aceptación:\n- Dockerfile con Python y SWI-Prolog\n- docker-compose.yml que levanta la app con un solo comando\n- Instrucciones en el README y probado por otro integrante",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYiwtw",
+     "number": 20,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/20"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-10T12:54:12Z",
+   "number": 75,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdlO9ew",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-10T12:54:03Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "28e6691adf0686e92382f894b045c4c83646713e"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega Dockerfile y docker-compose para correr la app",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/75"
+  },
+  {
+   "additions": 132,
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "body": "Se agrega listado de medicamentos para consulta. Los medicamentos no se pueden editar desde esta vista.\n\nCloses: #73.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABnABCww",
+     "number": 73,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/73"
+    }
+   ],
+   "deletions": 1,
+   "mergedAt": "2026-12-10T04:51:34Z",
+   "number": 74,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdfVEqQ",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-10T04:51:21Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "ca135fc1d8aa7f2ee8b782d6a4d94542f862bf8f"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Listado de medicamentos para consulta.",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/74"
+  },
+  {
+   "additions": 646,
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "body": "Se agrega la sección de Análisis para la pantalla de casos\n\n- Criterios\n- Exclusión\n- Contradicciones\n- Pistas\n- Probabilidad\n\nCloses: #25.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjCFw",
+     "number": 25,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/25"
+    }
+   ],
+   "deletions": 15,
+   "mergedAt": "2026-12-10T02:57:52Z",
+   "number": 72,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdeZ6zg",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-10T02:57:39Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "df061f314b81de4e7a5d97f8794c6dd315aafaf7"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "#25 Consultas: Criterios, exclusión, contradicciones, pistas y probabilidad",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/72"
+  },
+  {
+   "additions": 44,
+   "author": {
+    "id": "U_kgDOCYkGbQ",
+    "is_bot": false,
+    "login": "CessarFr",
+    "name": ""
+   },
+   "body": "Agrega un informe final al terminar la consulta con el diagnóstico y el tratamiento. También muestra los medicamentos descartados y las reglas que justifican cada conclusión. Todo sale de lo que ya responde Prolog.\n\nCloses #28",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjM-A",
+     "number": 28,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/28"
+    }
+   ],
+   "deletions": 19,
+   "mergedAt": "2026-12-09T19:17:46Z",
+   "number": 71,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdZJTHg",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-09T19:16:20Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "11888f9db9cb378ad062f72a6929e927480ce70f"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega el informe final del caso en la sala de consulta",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/71"
+  },
+  {
+   "additions": 473,
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "body": "Se agrega manejo de bitácoras para los casos.\n\nSe agrega como middleware para no tener que modificar un montón de archivos. En vez de, se revisa el endpoint que se ejecutó y, si la respuesta es correcta, guarda la bitácora en memoria.\n\nSe puede obtener la bitácora desde Python importando `app.bitacora` o desde la API con la ruta `GET /api/casos/{caso}/bitacora`. Esto ayuda para el issue 28.\n\nCloses: #27 ",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjI9Q",
+     "number": 27,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/27"
+    }
+   ],
+   "deletions": 2,
+   "mergedAt": "2026-12-09T17:33:08Z",
+   "number": 70,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdWsChg",
+     "author": {
+      "login": "CessarFr"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-09T16:41:37Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "fcc09762958b1c89a6d42ccc87710e783e64010c"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Bitácora de casos",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/70"
+  },
+  {
+   "additions": 222,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Se Agregaron prolog/caso3.pl con los datos del paciente (alergia a penicilina e hipertensión en tratamiento con enalapril), 4 enfermedades candidatas, 10 evidencias, 5 antecedentes, 5 declaraciones, línea temporal y reglas de diagnóstico, exclusión, no descartables y restricciones farmacológicas. Incluye pruebas unitarias en tests/test_caso3.py.\r\n\r\nCloses #22",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYi33w",
+     "number": 22,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/22"
+    }
+   ],
+   "deletions": 5,
+   "mergedAt": "2026-12-09T19:14:11Z",
+   "number": 69,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdZHMjQ",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-09T19:14:04Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "40b84b9f7a0732171102ee32ab88828959112ce1"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "feat(prolog): modelar hechos y reglas del caso 3 (problema respiratorio) (#22)",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/69"
+  },
+  {
+   "additions": 225,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Agregamos prolog/caso2.pl con el paciente completo (embarazo de 10 semanas), 4 enfermedades candidatas, 10 evidencias, 5 antecedentes, 5 declaraciones, línea temporal y reglas de compatibilidad, evolución, criterios mínimos, exclusiones, no descartables, alarma y complicaciones. Incluye pruebas unitarias en tests/test_caso2.py.\n\nCloses #21",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYi0Og",
+     "number": 21,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/21"
+    }
+   ],
+   "deletions": 1,
+   "mergedAt": "2026-12-09T17:36:24Z",
+   "number": 68,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdJYLcA",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-08T22:50:55Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "DISMISSED",
+     "commit": {
+      "oid": "f3322c173049b6bf1b37ecb4ef18fd65eb542a48"
+     }
+    },
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdXlLXw",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-09T17:34:15Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "0b773c4c20e0e4239e2824801755629dbd0b5b99"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "feat(prolog): modelar hechos y reglas del caso 2 (malestar digestivo) (#21)",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/68"
+  },
+  {
+   "additions": 1161,
+   "author": {
+    "id": "U_kgDOCYkGbQ",
+    "is_bot": false,
+    "login": "CessarFr",
+    "name": ""
+   },
+   "body": "Agrega la pantalla para crear y editar casos clínicos desde administración. Se puede cambiar el paciente y todos los hallazgos de cada caso. Los cambios se guardan en el archivo del caso y Prolog los recarga.\n\nCloses #29",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjQPw",
+     "number": 29,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/29"
+    }
+   ],
+   "deletions": 5,
+   "mergedAt": "2026-12-08T22:50:32Z",
+   "number": 67,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdJX0Sg",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-08T22:50:26Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "77af52e89c9ffb1aadedb5fa5572017fd11b1891"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega la administración de casos clínicos (#29)",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/67"
+  },
+  {
+   "additions": 327,
+   "author": {
+    "id": "U_kgDOCYkGbQ",
+    "is_bot": false,
+    "login": "CessarFr",
+    "name": ""
+   },
+   "body": "Agrega al detalle del caso el diagnóstico final, el tratamiento y la explicación lógica.\n\n- GET /api/casos/{caso}/resultado junta el diagnóstico del sistema, los medicamentos seguros y descartados con su alternativa, los motivos de referencia al médico y las reglas activadas (explicacion/3).\n- POST /api/casos/{caso}/diagnosticar recibe la enfermedad elegida y la compara con diagnostico_probable/2 en Prolog. Solo acepta enfermedades candidatas del caso.\n- La pantalla muestra el veredicto, el tratamiento, los descartes y la explicación después de emitir el diagnóstico.\n- Python no decide nada clínico, solo consulta y presenta.\n\nPruebas: 144 pasan. Probado con Prolog real en el caso 1.\n\nCloses #26",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjFug",
+     "number": 26,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/26"
+    }
+   ],
+   "deletions": 1,
+   "mergedAt": "2026-12-08T22:47:22Z",
+   "number": 66,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdJVROA",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-08T22:47:13Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "3db0e1e1f009393af0f7e341791277d235f6e3b6"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega diagnóstico final, tratamiento y explicación en la consulta (#26)",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/66"
+  },
+  {
+   "additions": 358,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Implementamos el predicado explicacion/3 en prolog/reglas.pl siguiendo el formato regla(Nombre, Texto) acordado en docs/contrato.md para justificar diagnósticos, enfermedades descartadas, contradicciones, medicamentos seguros y medicamentos descartados. Incorpora además pista/2 según los hallazgos pendientes y añade pruebas unitarias en tests/test_explicacion.py.\n\nCloses #17",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYilvQ",
+     "number": 17,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/17"
+    }
+   ],
+   "deletions": 9,
+   "mergedAt": "2026-12-08T17:26:36Z",
+   "number": 65,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdEh-BA",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-08T17:26:20Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "1461d2e302713af41183d69b393fcd6caf9b8d06"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "feat(prolog): implementar explicacion/3 y pista/2 para justificar inferencias (#17)",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/65"
+  },
+  {
+   "additions": 8,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Agregamos la recomendación de medicamentos seguros y el descarte\ncon su motivo, según el contrato del issue 7.\n\nreglas.pl:\n- alternativa/3 usa alternativa_de/2 del catálogo y devuelve referir_medico si no hay alterno seguro\n- requiere_medico/1 descarta el medicamento con el motivo \"Requiere valoración médica\"\n- multifile de alternativa_de/2 y requiere_medico/1\n\nCloses #16",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYiilg",
+     "number": 16,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/16"
+    }
+   ],
+   "deletions": 9,
+   "mergedAt": "2026-12-08T17:13:06Z",
+   "number": 64,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdDyKwg",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-08T16:44:30Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "DISMISSED",
+     "commit": {
+      "oid": "05019ced54699fb1a91f4e80bc0e137e8a7e629e"
+     }
+    },
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdETdcg",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-08T17:12:58Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "d168f0a021d8a14e28a62e375ba8605953abbdb0"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Prolog/16 medicamentos seguros descarte",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/64"
+  },
+  {
+   "additions": 2,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Agrega el cálculo de probabilidad por enfermedad, el diagnóstico más\nprobable y las enfermedades asociadas.\n\nreglas.pl:\n- contar_descubiertos/3 (recursivo) y puntaje/3\n- ranking/2: compatibles y no excluidas, de mayor a menor puntaje\n- diagnostico_probable/2, con corte\n- probabilidad/3 con niveles alta, media y baja\n- complicacion/3\n\ncaso1.pl:\n- asociada/3 con las complicaciones de cada enfermedad\n\nSe quitan de la lista de pendientes probabilidad/3,\ndiagnostico_probable/2 y complicacion/3.\n\nCloses #14",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYiY-w",
+     "number": 14,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/14"
+    }
+   ],
+   "deletions": 2,
+   "mergedAt": "2026-12-08T16:37:02Z",
+   "number": 63,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdDpakQ",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-08T16:36:55Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "b38cb4a50fcdf473e33573c977fa422476a5ae25"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "feat(prolog): probabilidad, diagnóstico más probable y complicaciones del caso 1 (#14)",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/63"
+  },
+  {
+   "additions": 239,
+   "author": {
+    "id": "U_kgDOBeuFzQ",
+    "is_bot": false,
+    "login": "WeEsquivel",
+    "name": "Wylson Esquivel"
+   },
+   "body": "Issue #13 \n\n-Detecta declaraciones que contradicen otras declaraciones\n\n-Detecta declaraciones que contradicen una evidencia clínica\n\n-Devuelve cuáles son las dos partes en conflicto",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYiTwg",
+     "number": 13,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/13"
+    }
+   ],
+   "deletions": 5,
+   "mergedAt": "2026-12-08T16:20:24Z",
+   "number": 62,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABdDXQuA",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-08T16:20:18Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "50dde05a2d1cd5fe9fce29ff27fbfe574b6d7075"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Issue #13  Devops/issue 13 deteccion contradicciones",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/62"
+  },
+  {
+   "additions": 0,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Agrega el cálculo de probabilidad por enfermedad, el diagnóstico más\nprobable y las enfermedades asociadas.\n\nreglas.pl:\n- contar_descubiertos/3 (recursivo) y puntaje/3\n- ranking/2: compatibles y no excluidas, de mayor a menor puntaje\n- diagnostico_probable/2, con corte\n- probabilidad/3 con niveles alta, media y baja\n- complicacion/3\n\ncaso1.pl:\n- asociada/3 con las complicaciones de cada enfermedad\n\nSe quitan de la lista de pendientes probabilidad/3,\ndiagnostico_probable/2 y complicacion/3.\n\nCloses #14",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYiY-w",
+     "number": 14,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/14"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": null,
+   "number": 61,
+   "reviews": [],
+   "state": "CLOSED",
+   "title": "feat(prolog): probabilidad, diagnóstico más probable y complicaciones del caso 1 (#14)",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/61"
+  },
+  {
+   "additions": 260,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Agrega las reglas de exclusión con negación, diagnósticos que no\npueden descartarse y síntomas de alarma, con los datos del caso 1.\n\nreglas.pl:\n- excluida/3 (R5, R6): se descarta cuando todos sus hallazgos de\n  exclusión están descubiertos y ausentes (\\+ presente/2)\n- no_descartable/2 (R7): no está excluida y es compatible, o tiene\n  un hallazgo que no concluye\n- alarma/2 y referir_medico/2 (R9), con umbral y hallazgos acompañantes\n- todos_ausentes/2 (recursivo), texto_hallazgo/3 y motivo_de/3\n\ncaso1.pl:\n- exclusion/3: faringitis (e7), influenza (e10 y e6), dengue (e9, a1, a2)\n- no_concluyente/4: antígeno negativo no descarta COVID-19\n- sintoma_alarma/2, umbral_alarma/3 y alarma_con/3: plaquetas menores\n  de 100 000 con fiebre\n\nSe quitan de la lista de pendientes excluida/3, no_descartable/2,\nalarma/2 y referir_medico/2.\n\nCloses #12",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYiQPw",
+     "number": 12,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/12"
+    }
+   ],
+   "deletions": 2,
+   "mergedAt": "2026-12-08T05:20:53Z",
+   "number": 60,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABc57VFg",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-08T05:20:44Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "c688e51511454d00a7f18565c6903d9e3fa967af"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Prolog/12 caso1 exclusion alarma",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/60"
+  },
+  {
+   "additions": 13,
+   "author": {
+    "id": "U_kgDOBeuFzQ",
+    "is_bot": false,
+    "login": "WeEsquivel",
+    "name": "Wylson Esquivel"
+   },
+   "body": "Fix en CI",
+   "closingIssuesReferences": [],
+   "deletions": 5,
+   "mergedAt": "2026-12-08T04:47:36Z",
+   "number": 59,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABc5pqOA",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-08T04:46:20Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "81703cb0efc833f386681943da7053c5d5887678"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Ajuste en configuracion de CI",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/59"
+  },
+  {
+   "additions": 1229,
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "body": "Agregado módulo de administrador.\nEspecíficamente, se agrega catálogo y mantenimiento de medicamentos y bases de conocimientos.\n\nEl archivo `/app/prolog_io.py` se puede reutilizar para todo lo que sean accesos a archivos pl.\n\nCloses: #30 .",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYjT-g",
+     "number": 30,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/30"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-08T04:07:44Z",
+   "number": 58,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABc5Wrzw",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-08T04:07:35Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "c2b15fad8e274272bc207ca294f7cb21b687dbe5"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Closes: #30",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/58"
+  },
+  {
+   "additions": 167,
+   "author": {
+    "id": "U_kgDOCYkGbQ",
+    "is_bot": false,
+    "login": "CessarFr",
+    "name": ""
+   },
+   "body": "Tres endpoints nuevos revelan un hallazgo por clic y listan la línea temporal por día. La sala muestra los resultados y apaga los botones al agotarse. Incluye pruebas con motor simulado.\n\nCloses #24",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYi-7Q",
+     "number": 24,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/24"
+    }
+   ],
+   "deletions": 5,
+   "mergedAt": "2026-12-08T04:04:30Z",
+   "number": 57,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABc5Q75w",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-08T03:56:16Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "8ee190fd918cd12fe34bf3d498e8851ba490891a"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega examen, pruebas y línea temporal a la sala de consulta",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/57"
+  },
+  {
+   "additions": 131,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Agrega las reglas de compatibilidad y criterios mínimos en\nprolog/reglas.pl y los datos del caso 1 que usan.\n\nreglas.pl (sirve para los 3 casos):\n- descubierto/2, revelar/2 y reiniciar/1\n- candidata/2, hallazgo/4, presente/2\n- contar_criterios/3 y todos_presentes/2 (recursivos)\n- compatible_sintomas/2 (R1), compatible_antecedentes/2 (R2)\n  y compatible_evolucion/2 (R3)\n- compatible/3, compatible_por/3 y evidencias_relacionadas/3\n- cumple_minimos/2 (R4)\n\ncaso1.pl:\n- criterio/3 con la columna \"Apoya a\" de casos.md\n- evolucion/4 (dengue: 2 a 7 días)\n- minimos/5 (dengue: e1 y a2, más 2 de e2, e3, e4, e5)\n\nLas reglas solo usan los hallazgos ya descubiertos.\n\nCloses #11",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYiMrA",
+     "number": 11,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/11"
+    }
+   ],
+   "deletions": 2,
+   "mergedAt": "2026-12-08T04:51:05Z",
+   "number": 56,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABc5InkA",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-08T03:38:52Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "6d5e931ce9211a43be64c4a59d648806abe6608b"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Prolog/11 caso1 compatibilidad minimos",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/56"
+  },
+  {
+   "additions": 63,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Modela el caso 1 (fiebre y dolor de cuerpo) como hechos en\nprolog/caso1.pl, con el formato definido en el contrato Prolog-Python.\n\n- caso/3 y paciente/8 (Ana López, 32 años, 62 kg, sin embarazo,\n  sin alergias, crónicas ni medicamentos)\n- 4 enfermedades candidatas: dengue, influenza, covid19, faringitis\n- 10 evidencias (e1-e10), 5 antecedentes (a1-a5) y 5 declaraciones (d1-d5)\n  con tema y valor para detectar contradicciones por unificación\n- inicio/3 con los días de e1, e2 y e5 para la línea temporal\n- multifile y discontiguous para que los 3 casos compartan predicados\n\nContradicciones esperadas: d2 con e5 (erupcion) y d3 con d4\n(uso_medicamento).\n\nCloses #10",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYiJig",
+     "number": 10,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/10"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-08T03:30:01Z",
+   "number": 55,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABc5DhdQ",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-08T03:28:14Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "6dff12a75f9aca18ea9d6498ede8625bfacce186"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "feat(prolog): agregar hechos clínicos del caso 1 (#10)",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/55"
+  },
+  {
+   "additions": 167,
+   "author": {
+    "id": "U_kgDOCYkGbQ",
+    "is_bot": false,
+    "login": "CessarFr",
+    "name": ""
+   },
+   "body": "Tres endpoints nuevos revelan un hallazgo por clic y listan la línea temporal por día. La sala muestra los resultados y apaga los botones al agotarse. Incluye pruebas con motor simulado.\n\nCloses #24",
+   "closingIssuesReferences": [],
+   "deletions": 5,
+   "mergedAt": "2026-12-07T23:43:10Z",
+   "number": 54,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABc0qBZA",
+     "author": {
+      "login": "copilot-pull-request-reviewer"
+     },
+     "authorAssociation": "NONE",
+     "body": "Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.",
+     "submittedAt": "2026-12-07T20:38:45Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "COMMENTED",
+     "commit": {
+      "oid": "eed5c28b0f39a0f623b03a95c71aab511c885ac7"
+     }
+    },
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABc25p-w",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-07T23:42:11Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "eed5c28b0f39a0f623b03a95c71aab511c885ac7"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega examen, pruebas y línea temporal a la sala de consulta",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/54"
+  },
+  {
+   "additions": 755,
+   "author": {
+    "id": "U_kgDOCYkGbQ",
+    "is_bot": false,
+    "login": "CessarFr",
+    "name": ""
+   },
+   "body": "Plantilla común con menú lateral, páginas de inicio, casos clínicos, sala de consulta, archivo farmacológico y administración, hoja de estilos y script compartido.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYitBg",
+     "number": 19,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/19"
+    }
+   ],
+   "deletions": 288,
+   "mergedAt": "2026-12-07T23:25:26Z",
+   "number": 53,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABc2uyrg",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-07T23:25:12Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "1130ea50e426f004f256400f07d15833aa4ec9a4"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega la base visual de la aplicación web",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/53"
+  },
+  {
+   "additions": 524,
+   "author": {
+    "id": "U_kgDOCYkGbQ",
+    "is_bot": false,
+    "login": "CessarFr",
+    "name": ""
+   },
+   "body": "Pantalla /consulta para elegir un caso y ver el motivo, los datos del paciente y las enfermedades candidatas. El interrogatorio (paciente, familiar y antecedentes) revela una pieza por clic.\r\n\r\nArchivos: app/consulta.py, app/templates/consulta.html y tests/test_consulta.py.\r\n\r\nCloses #23",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYi75Q",
+     "number": 23,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/23"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-07T20:11:28Z",
+   "number": 52,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABcxIMOA",
+     "author": {
+      "login": "copilot-pull-request-reviewer"
+     },
+     "authorAssociation": "NONE",
+     "body": "Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.",
+     "submittedAt": "2026-12-07T16:46:05Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "COMMENTED",
+     "commit": {
+      "oid": "ff367efad3657621258eb236a110ccfd71a3318b"
+     }
+    },
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABc0PEHQ",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-07T20:10:53Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "ff367efad3657621258eb236a110ccfd71a3318b"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega la pantalla de consulta con caso, paciente, candidatas e inter…",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/52"
+  },
+  {
+   "additions": 183,
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "body": "Closes: #15 .\n\n- Se agrega Catálogo de medicamentos, archivo de Prolog.\n- Se  agregan 2 nuevos hechos al contrato.\n- Actualización del README.md correspondiente.\n\n15 medicamentos con fuentes médicas anotadas.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYidJQ",
+     "number": 15,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/15"
+    }
+   ],
+   "deletions": 2,
+   "mergedAt": "2026-12-08T00:01:30Z",
+   "number": 51,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABc3FI_A",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-07T23:59:33Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "c15b67f9c87324e2723658d5e630b0f85125f41e"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Closes: #15",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/51"
+  },
+  {
+   "additions": 496,
+   "author": {
+    "id": "U_kgDOBeuFzQ",
+    "is_bot": false,
+    "login": "WeEsquivel",
+    "name": "Wylson Esquivel"
+   },
+   "body": "Closes #3 \n- Workflow de GitHub Actions que se dispara en cada PR hacia main: instala SWI-Prolog y Python, y ejecuta pytest.\n- Pruebas del motor Prolog, la API, las rutas y el contrato con Prolog (38 pasan, 30 se omiten hasta que existan reglas.pl y los casos).\n- Manual de pruebas en tests/README.md.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYhsHA",
+     "number": 3,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/3"
+    }
+   ],
+   "deletions": 3,
+   "mergedAt": "2026-12-06T20:02:49Z",
+   "number": 50,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABclDmZw",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-06T20:02:33Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "fb7345f26d6306c37fe55002ee32a1a1cac2ba4b"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Closes #3 ",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/50"
+  },
+  {
+   "additions": 162,
+   "author": {
+    "id": "U_kgDOCYkGbQ",
+    "is_bot": false,
+    "login": "CessarFr",
+    "name": ""
+   },
+   "body": "Agrega la capa de integración entre Python y Prolog y los endpoints de la API que consultan el motor.\r\n\r\n- app/motor.py: carga los archivos de prolog/ con PySwip, ejecuta consultas y convierte los resultados a JSON.\r\n- app/api.py: endpoints de enfermedades, evidencias, contradicciones, diagnóstico y medicamentos por caso, además de revelar y reiniciar.\r\n- app/main.py: carga la base de conocimiento al iniciar la aplicación.\r\n\r\nToda la deducción clínica se resuelve en Prolog. Esta rama parte de la de #8, por lo que el PR se integra después de ese.\r\n\r\nCloses #18",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYiplQ",
+     "number": 18,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/18"
+    }
+   ],
+   "deletions": 2,
+   "mergedAt": "2026-12-06T18:24:30Z",
+   "number": 49,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABckc0FQ",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-06T18:01:12Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "CHANGES_REQUESTED",
+     "commit": {
+      "oid": "5caf4cee3890a4836eee2f00f3c5a5f281e70ccb"
+     }
+    },
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABckdO_Q",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-06T18:01:23Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "COMMENTED",
+     "commit": {
+      "oid": "5caf4cee3890a4836eee2f00f3c5a5f281e70ccb"
+     }
+    },
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABckiyMA",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-06T18:20:29Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "1c3ca39285da07613a0786bac986c735d82a704a"
+     }
+    },
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABckk0iw",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-06T18:28:09Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "COMMENTED",
+     "commit": {
+      "oid": "5caf4cee3890a4836eee2f00f3c5a5f281e70ccb"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega el servicio de integración entre Python y Prolog",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/49"
+  },
+  {
+   "additions": 48,
+   "author": {
+    "id": "U_kgDOCYkGbQ",
+    "is_bot": false,
+    "login": "CessarFr",
+    "name": ""
+   },
+   "body": "Agrega el esqueleto de la aplicación web y la API con FastAPI.\r\n\r\n- app/main.py: aplicación con el endpoint /salud y la página inicial.\r\n- app/templates/inicio.html: página inicial vacía.\r\n- app/requirements.txt: dependencias con versión fija.\r\n- README.md: instrucciones de ejecución local.\r\n\r\nCloses #8",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYiBwA",
+     "number": 8,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/8"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-06T17:06:20Z",
+   "number": 48,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABckOk-Q",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-06T17:06:12Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "73229fab363af71f92ee66030fbb6858c4662dbb"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega esqueleto de la aplicación web y la API",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/48"
+  },
+  {
+   "additions": 81,
+   "author": {
+    "id": "U_kgDOCYkGbQ",
+    "is_bot": false,
+    "login": "CessarFr",
+    "name": ""
+   },
+   "body": "Agrega una prueba de concepto que carga un archivo Prolog desde Python con PySwip y ejecuta consultas.\r\n\r\n- prolog/prueba.pl: hechos y una regla de ejemplo.\r\n- app/poc_pyswip.py: script que consulta las enfermedades candidatas y la más probable.\r\n- docs/pyswip.md: versiones probadas, pasos de instalación y resultado esperado.\r\n\r\nProbado en Windows (Python 3.14, SWI-Prolog 11.0.1, PySwip 0.3.3) y en un contenedor python:3.12-slim.\r\n\r\nCloses #9",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYiGKg",
+     "number": 9,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/9"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-06T17:04:39Z",
+   "number": 47,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABckOC7g",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-06T17:04:26Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "6cdb06dcfd498cf76a3519c07464436b5aa1bb8f"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Agrega prueba de concepto de PySwip",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/47"
+  },
+  {
+   "additions": 208,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Agregamos la definición del contrato Prolog y Python",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYh9dw",
+     "number": 7,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/7"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-06T01:22:15Z",
+   "number": 46,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABcf25OA",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-06T01:22:09Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "c3ee04d5896b92329e1f8453cfd2574a7dd42ac2"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Closes: #7",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/46"
+  },
+  {
+   "additions": 331,
+   "author": {
+    "id": "U_kgDODMzHww",
+    "is_bot": false,
+    "login": "alvarado-angel",
+    "name": "Angel Alvarado"
+   },
+   "body": "Se agrega la investigación médica y elección de los 3 casos.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYh5eA",
+     "number": 6,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/6"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-06T01:16:00Z",
+   "number": 45,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABcf1Tww",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-06T01:15:42Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "20772262f4d89ab4588c2f2523cb49e6bd6da85c"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Closes: #6",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/45"
+  },
+  {
+   "additions": 32,
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "body": "PR relacionado al Issue #5.\n\n- Se agrega documento de visión de la aplicación. Este se reutilizará en la presentación y los manuales.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYh1XQ",
+     "number": 5,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/5"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-06T17:58:22Z",
+   "number": 44,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABckb3lw",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "",
+     "submittedAt": "2026-12-06T17:57:59Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "2ef725713dc107c44ca889016cf0be85ac11963e"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Closes: #5",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/44"
+  },
+  {
+   "additions": 182,
+   "author": {
+    "id": "U_kgDOBeuFzQ",
+    "is_bot": false,
+    "login": "WeEsquivel",
+    "name": "Wylson Esquivel"
+   },
+   "body": "Closes #1\n\n## Cambios\n- Se crea el repositorio y se agregan como colaboradores los integrantes del grupo 3 y al tutor de laboratorio.\n- Se agrega la estructura base del repositorio.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYhjSw",
+     "number": 1,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/1"
+    }
+   ],
+   "deletions": 0,
+   "mergedAt": "2026-12-05T06:30:15Z",
+   "number": 43,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABcZzXEg",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "Buena estructura para el repositorio",
+     "submittedAt": "2026-12-05T06:28:37Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "COMMENTED",
+     "commit": {
+      "oid": "5b9d91da18202370aa20e8175b230d0b86c0543c"
+     }
+    },
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABcZ0Dog",
+     "author": {
+      "login": "sebastian201602929"
+     },
+     "authorAssociation": "COLLABORATOR",
+     "body": "",
+     "submittedAt": "2026-12-05T06:29:55Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "5b9d91da18202370aa20e8175b230d0b86c0543c"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Closes #1 / Estructura base",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/43"
+  },
+  {
+   "additions": 36,
+   "author": {
+    "id": "U_kgDOC9Utfw",
+    "is_bot": false,
+    "login": "sebastian201602929",
+    "name": "Sebastián Gómez Lavarreda"
+   },
+   "body": "PR Relacionado al Issue #4.\n\n- Se agrega información incial del proyecto al README.md\n- Se actualiza el README.md para agregar el enlace hacia el Proyecto de Kanban de GitHub.",
+   "closingIssuesReferences": [
+    {
+     "id": "I_kwDOWHWVUM8AAAABlYhwLw",
+     "number": 4,
+     "repository": {
+      "id": "R_kgDOWHWVUA",
+      "name": "-IA1-Proyecto1_GRUPO3_VACDIC2026",
+      "owner": {
+       "id": "U_kgDOBeuFzQ",
+       "login": "WeEsquivel"
+      }
+     },
+     "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/issues/4"
+    }
+   ],
+   "deletions": 1,
+   "mergedAt": "2026-12-06T17:56:36Z",
+   "number": 42,
+   "reviews": [
+    {
+     "id": "PRR_kwDOWHWVUM8AAAABckbXLg",
+     "author": {
+      "login": "WeEsquivel"
+     },
+     "authorAssociation": "OWNER",
+     "body": "Todo bien.",
+     "submittedAt": "2026-12-06T17:56:23Z",
+     "includesCreatedEdit": false,
+     "reactionGroups": [],
+     "state": "APPROVED",
+     "commit": {
+      "oid": "61dd3b61d6e0dd57ab19aea51d634cee71a2b60f"
+     }
+    }
+   ],
+   "state": "MERGED",
+   "title": "Closes: #4",
+   "url": "https://github.com/WeEsquivel/-IA1-Proyecto1_GRUPO3_VACDIC2026/pull/42"
+  }
+ ]
+}
