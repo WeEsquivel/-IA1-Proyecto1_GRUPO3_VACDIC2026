@@ -65,9 +65,15 @@ Con ese único comando se construye la imagen y se levanta la aplicación en htt
 
 Notas:
 
-* El puerto 8000 debe estar libre. Para usar otro, cambiar `"8000:8000"` en `docker-compose.yml` (por ejemplo `"8080:8000"`).
+* El puerto 8000 debe estar libre. Para usar otro, definir la variable `PUERTO`: en PowerShell `$env:PUERTO=8080; docker compose up --build`, en Linux `PUERTO=8080 docker compose up --build`, o una línea `PUERTO=8080` en un archivo `.env` junto a `docker-compose.yml`.
 * Los cambios que se hagan desde la pantalla de administración se guardan dentro del contenedor y se pierden al ejecutar `docker compose down`. Los archivos de `prolog/` del repositorio no se modifican.
 * Las pruebas automatizadas no corren en el contenedor, sino con `pytest` (ver [`tests/README.md`](tests/README.md)).
+
+## Despliegue en la nube
+
+El sistema se despliega en una VM de AWS (EC2, Ubuntu 24.04) con Docker Compose y queda accesible por una IP pública en el puerto 80. La guía completa, con la configuración de la instancia, el grupo de seguridad, la prueba por otro integrante y la operación, está en [`docs/despliegue.md`](docs/despliegue.md).
+
+Resumen: al crear la instancia se pega [`despliegue/cloud-init.yaml`](despliegue/cloud-init.yaml) como *User data* y, en unos minutos, la aplicación queda arriba. Para actualizarla, dentro de la VM: `sudo bash /opt/logic-detective/Proyecto_1/despliegue/desplegar.sh`.
 
 ## Cómo clonar el repositorio
 
