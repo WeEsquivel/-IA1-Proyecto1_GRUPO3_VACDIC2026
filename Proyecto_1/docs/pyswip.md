@@ -1,7 +1,5 @@
 # Prueba de concepto de PySwip
 
-Issue #9. Comprueba que Python carga un archivo Prolog y ejecuta consultas.
-
 ## Versiones probadas
 
 | Entorno | Python | SWI-Prolog | PySwip |
